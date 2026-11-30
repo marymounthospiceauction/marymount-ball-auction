@@ -499,6 +499,9 @@
     const GATED_REFRESH_MS = 60000;   // before opening: item list only
     const BLOCK = 1;
 
+    // Item numbers never shown on this page, whatever the sheet holds.
+    const HIDDEN_ITEMS = new Set([48]);
+
     // Item numbers the viewer has expanded, and the current filter text.
     // Both survive the 5 second refresh, which rebuilds the table.
     const openItems = new Set();
@@ -664,6 +667,7 @@
       for (let r = cols.headerRow + 1; r < rows.length; r++) {
         const label = String(rows[r][cols.descCol] ?? '').trim();
         if (!label) continue;
+        if (HIDDEN_ITEMS.has(itemNum(label))) continue;
 
         const raw = String(rows[r][cols.bidCol] ?? '').trim();
         // Exact match only. "NOT LIVE" and "NOT SOLD" contain their
