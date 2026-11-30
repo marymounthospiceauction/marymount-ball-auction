@@ -751,8 +751,12 @@
     /* NEW BID SWEEP
        A row is queued for one gold sweep when its NEW BID text appears or
        its leading bid rises between two polls. The first poll after the
-       page loads only records the state, so a reload never sweeps. */
+       page loads only records the state, so a reload never sweeps.
+       While a row keeps its NEW BID tag the sweep repeats every 3 minutes,
+       about five passes across the sheet's 15 minute window. */
     const pendingSweep = new Map();
+    const lastSweep    = new Map();   // row -> time of its last sweep
+    const SWEEP_REPEAT_MS = 180000;   // repeat every 3 minutes while tagged
     let lastSeen = null;
     function detectNewBids(rows) {
       const now  = Date.now();
@@ -803,17 +807,31 @@
           ? '€' + euroFmt.format(latestNum)
           : '€0';
 
-        if (rawNewBid !== '') {
-          newBidDisplay = '<span class="new-tag">NEW BID</span>';
-          rowClass = 'has-new';
-        }
-
         // Play the gold sweep the first time this row is drawn after a bid
         // lands. Dropped if the row is not drawn within a minute.
+        const now = Date.now();
+        let sweep = false;
         const sweepAt = pendingSweep.get(rawName);
         if (sweepAt !== undefined) {
           pendingSweep.delete(rawName);
-          if (Date.now() - sweepAt < 60000) rowClass += ' sweep';
+          if (now - sweepAt < 60000) sweep = true;
+        }
+
+        if (rawNewBid !== '') {
+          newBidDisplay = '<span class="new-tag">NEW BID</span>';
+          rowClass = 'has-new';
+          // While the tag shows, repeat the sweep every SWEEP_REPEAT_MS.
+          // A row already tagged when the page loads waits one full gap.
+          const last = lastSweep.get(rawName);
+          if (last === undefined) lastSweep.set(rawName, now);
+          else if (now - last >= SWEEP_REPEAT_MS) sweep = true;
+        } else {
+          lastSweep.delete(rawName);
+        }
+
+        if (sweep) {
+          rowClass += ' sweep';
+          if (rawNewBid !== '') lastSweep.set(rawName, now);
         }
       }
 
