@@ -443,20 +443,27 @@
       letter-spacing: 0.14em;
       line-height: 1.2;
     }
-    .item-row.sweep::after {
+    /* Sweeping: one pass every 2.5 s for 30 s after a bid lands.
+       --sd is a negative delay set from the time already elapsed, so a
+       redraw carries on in step and the run still ends at 30 s. */
+    .item-row.sweeping::after {
       content: ''; position: absolute; top: 0; bottom: 0;
       left: -45%; width: 45%; pointer-events: none;
       background: linear-gradient(100deg, transparent, rgba(246,213,139,0.38), transparent);
-      animation: bid-sweep 1.6s ease-out 1 forwards;
+      animation: bid-sweep 2.5s ease-out var(--sd, 0s) 12;
     }
-    .item-row.sweep .item-amount { animation: bid-lift 1.6s ease-out 1; }
-    @keyframes bid-sweep { to { left: 110%; } }
+    .item-row.lift .item-amount { animation: bid-lift 1.6s ease-out 1; }
+    @keyframes bid-sweep {
+      0%   { left: -45%; }
+      64%  { left: 110%; }
+      100% { left: 110%; }
+    }
     @keyframes bid-lift {
       30%  { color: #fff; transform: scale(1.1); }
       100% { transform: scale(1); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .item-row.sweep::after, .item-row.sweep .item-amount { animation: none; }
+      .item-row.sweeping::after, .item-row.lift .item-amount { animation: none; }
     }
   </style>
 </head>
@@ -735,11 +742,10 @@
        A row is queued for one gold sweep when its NEW BID text appears or
        its leading bid rises between two polls. The first poll after the
        page loads only records the state, so a reload never sweeps.
-       While a row keeps its NEW BID tag the sweep repeats every 3 minutes,
-       about five passes across the sheet's 15 minute window. */
+       The row then sweeps for 30 seconds, one pass every 2.5 seconds. */
     const pendingSweep = new Map();
-    const lastSweep    = new Map();   // row -> time of its last sweep
-    const SWEEP_REPEAT_MS = 180000;   // repeat every 3 minutes while tagged
+    const sweepStart   = new Map();   // row -> when its sweep began
+    const SWEEP_FOR_MS = 30000;       // sweep for 30 seconds after a bid
     let lastSeen = null;
     function detectNewBids(rows) {
       const now  = Date.now();
@@ -773,6 +779,7 @@
       let latestDisplay;
       let newBidDisplay = '';
       let rowClass = '';
+      let sweepStyle = '';
 
       if (isSold) {
         rowClass = 'is-sold';
@@ -789,36 +796,33 @@
           ? '€' + euroFmt.format(latestNum)
           : '€0';
 
-        // Play the gold sweep the first time this row is drawn after a bid
-        // lands. Dropped if the row is not drawn within a minute.
-        const now = Date.now();
-        let sweep = false;
-        const sweepAt = pendingSweep.get(rawName);
-        if (sweepAt !== undefined) {
-          pendingSweep.delete(rawName);
-          if (now - sweepAt < 60000) sweep = true;
-        }
-
         if (rawNewBid !== '') {
           newBidDisplay = '<span class="new-tag">NEW BID</span>';
           rowClass = 'has-new';
-          // While the tag shows, repeat the sweep every SWEEP_REPEAT_MS.
-          // A row already tagged when the page loads waits one full gap.
-          const last = lastSweep.get(rawName);
-          if (last === undefined) lastSweep.set(rawName, now);
-          else if (now - last >= SWEEP_REPEAT_MS) sweep = true;
-        } else {
-          lastSweep.delete(rawName);
         }
 
-        if (sweep) {
-          rowClass += ' sweep';
-          if (rawNewBid !== '') lastSweep.set(rawName, now);
+        // The 30 second sweep starts the first time the row is drawn after
+        // a bid lands. Dropped if the row is not drawn within a minute.
+        const now = Date.now();
+        const landedAt = pendingSweep.get(rawName);
+        if (landedAt !== undefined) {
+          pendingSweep.delete(rawName);
+          if (now - landedAt < 60000) sweepStart.set(rawName, now);
+        }
+        const started = sweepStart.get(rawName);
+        if (started !== undefined) {
+          const elapsed = now - started;
+          if (elapsed < SWEEP_FOR_MS) {
+            rowClass += ' sweeping' + (elapsed < 1000 ? ' lift' : '');
+            sweepStyle = ` style="--sd:-${(elapsed / 1000).toFixed(2)}s"`;
+          } else {
+            sweepStart.delete(rawName);
+          }
         }
       }
 
       return `
-        <div class="item-row ${rowClass}">
+        <div class="item-row ${rowClass}"${sweepStyle}>
           <div class="item-label">${item}</div>
           <div class="item-newbid">${newBidDisplay}</div>
           <div class="item-amount">${latestDisplay}</div>
