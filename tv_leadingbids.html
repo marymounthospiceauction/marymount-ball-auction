@@ -177,7 +177,7 @@
     .item-newbid {
       justify-content: center;
       text-align: center;
-      color: var(--red);
+      color: var(--gold);
       font-weight: 800;
       font-size: clamp(11px, calc(var(--rowH) * 0.34), 20px);
       white-space: nowrap;
@@ -389,6 +389,41 @@
       display: none;
     }
     #confetti-canvas.active { display: block; }
+
+    /* NEW BID: gold tag and gold left edge while the sheet shows NEW BID!,
+       plus one gold sweep across the row when a bid lands */
+    .item-row { position: relative; overflow: hidden; }
+    .item-row.has-new { border-color: #c9a45a; }
+    .item-row.has-new::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px; background: var(--gold);
+    }
+    .new-tag {
+      display: inline-block;
+      padding: 0.12em 0.55em;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: clamp(9px, calc(var(--rowH) * 0.26), 15px);
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+    }
+    .item-row.sweep::after {
+      content: ''; position: absolute; top: 0; bottom: 0;
+      left: -45%; width: 45%; pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(246,213,139,0.38), transparent);
+      animation: bid-sweep 1.6s ease-out 1 forwards;
+    }
+    .item-row.sweep .item-amount { animation: bid-lift 1.6s ease-out 1; }
+    @keyframes bid-sweep { to { left: 110%; } }
+    @keyframes bid-lift {
+      30%  { color: #fff; transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .item-row.sweep::after, .item-row.sweep .item-amount { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -713,6 +748,27 @@
     }
 
     /* ── RENDER BIDS ── */
+    /* NEW BID SWEEP
+       A row is queued for one gold sweep when its NEW BID text appears or
+       its leading bid rises between two polls. The first poll after the
+       page loads only records the state, so a reload never sweeps. */
+    const pendingSweep = new Map();
+    let lastSeen = null;
+    function detectNewBids(rows) {
+      const now  = Date.now();
+      const seen = new Map();
+      rows.forEach(r => {
+        const key   = String(r[0] ?? '').trim();
+        const isNew = String(r[1] ?? '').trim() !== '';
+        const amt   = Number(String(r[2] ?? '').replace(/[^0-9.-]/g, '')) || 0;
+        seen.set(key, { isNew, amt });
+        if (!lastSeen) return;
+        const prev = lastSeen.get(key);
+        if (prev && ((isNew && !prev.isNew) || amt > prev.amt)) pendingSweep.set(key, now);
+      });
+      lastSeen = seen;
+    }
+
     function makeRow(r) {
       const rawName   = (r[0] ?? '').toString().trim();
       const rawNewBid = (r[1] ?? '').toString().trim();
@@ -748,10 +804,16 @@
           : '€0';
 
         if (rawNewBid !== '') {
-          const bidNum = Number(String(rawNewBid).replace(/[^0-9.-]/g, ''));
-          newBidDisplay = (!isNaN(bidNum) && bidNum > 0)
-            ? '€' + euroFmt.format(bidNum)
-            : escapeHtml(rawNewBid);
+          newBidDisplay = '<span class="new-tag">NEW BID</span>';
+          rowClass = 'has-new';
+        }
+
+        // Play the gold sweep the first time this row is drawn after a bid
+        // lands. Dropped if the row is not drawn within a minute.
+        const sweepAt = pendingSweep.get(rawName);
+        if (sweepAt !== undefined) {
+          pendingSweep.delete(rawName);
+          if (Date.now() - sweepAt < 60000) rowClass += ' sweep';
         }
       }
 
@@ -929,6 +991,7 @@
         const validBids = bidsRows.filter(r => r[0] && r[0].trim() !== '');
 
         if (validBids.length) {
+          detectNewBids(validBids);
           renderRows(validBids);
         } else {
           console.warn('BIDS: poll returned no usable rows, keeping last known values.');
