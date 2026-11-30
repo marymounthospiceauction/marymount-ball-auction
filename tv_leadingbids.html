@@ -614,7 +614,6 @@
       const res = await fetch(url, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const raw = await res.text();
-      console.log('CONTROL raw:', JSON.stringify(raw));
       return parseControlCsv(raw);
     }
 
@@ -926,33 +925,33 @@
        the console records it. */
     async function loadData() {
       try {
-        const [bidsRows, ctrlRows] = await Promise.all([
-          fetchBids(),
-          fetchControl()
-        ]);
-
+        const bidsRows  = await fetchBids();
         const validBids = bidsRows.filter(r => r[0] && r[0].trim() !== '');
-
-        // DIAGNOSTIC: shows the exact characters coming from the sheet.
-        // Remove this block once the display is confirmed correct.
-        if (!window.__loggedRaw) {
-          window.__loggedRaw = true;
-          console.log('RAW ROWS FROM DISPLAY!H3:J40 (first 6):');
-          validBids.slice(0, 6).forEach((r, i) => {
-            console.log(i, JSON.stringify(r));
-          });
-        }
 
         if (validBids.length) {
           renderRows(validBids);
         } else {
           console.warn('BIDS: poll returned no usable rows, keeping last known values.');
         }
-
-        if (ctrlRows && ctrlRows.length) applyControl(ctrlRows);
-
       } catch(e) {
-        console.warn('Load skipped:', e.message);
+        console.warn('Bids load skipped:', e.message);
+      }
+    }
+
+    /* CONTROL gets its own faster check so a sale shows within 2 to 3
+       seconds. A check is skipped if the previous one has not returned. */
+    const CTRL_MS = 2000;
+    let ctrlBusy = false;
+    async function loadControl() {
+      if (ctrlBusy) return;
+      ctrlBusy = true;
+      try {
+        const ctrlRows = await fetchControl();
+        if (ctrlRows && ctrlRows.length) applyControl(ctrlRows);
+      } catch(e) {
+        console.warn('Control load skipped:', e.message);
+      } finally {
+        ctrlBusy = false;
       }
     }
 
@@ -967,6 +966,8 @@
 
     loadData();
     setInterval(loadData, REFRESH_MS);
+    loadControl();
+    setInterval(loadControl, CTRL_MS);
   </script>
 </body>
 </html>
