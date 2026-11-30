@@ -967,11 +967,7 @@
        next poll tries again. The carousel keeps cycling regardless. */
     async function loadData() {
       try {
-        const [bidsRows, ctrlRows] = await Promise.all([
-          fetchBids(),
-          fetchControl()
-        ]);
-
+        const bidsRows  = await fetchBids();
         const validBids = bidsRows.filter(r => r[0] && r[0].trim() !== '');
 
         if (validBids.length) {
@@ -979,11 +975,25 @@
         } else {
           console.warn('BIDS: poll returned no usable rows, keeping last known values.');
         }
-
-        if (ctrlRows && ctrlRows.length) applyControl(ctrlRows);
-
       } catch(e) {
-        console.warn('Load skipped:', e.message);
+        console.warn('Bids load skipped:', e.message);
+      }
+    }
+
+    /* CONTROL gets its own faster check so a sale shows within 2 to 3
+       seconds. A check is skipped if the previous one has not returned. */
+    const CTRL_MS = 2000;
+    let ctrlBusy = false;
+    async function loadControl() {
+      if (ctrlBusy) return;
+      ctrlBusy = true;
+      try {
+        const ctrlRows = await fetchControl();
+        if (ctrlRows && ctrlRows.length) applyControl(ctrlRows);
+      } catch(e) {
+        console.warn('Control load skipped:', e.message);
+      } finally {
+        ctrlBusy = false;
       }
     }
 
@@ -998,6 +1008,8 @@
 
     loadData();
     setInterval(loadData, REFRESH_MS);
+    loadControl();
+    setInterval(loadControl, CTRL_MS);
     startCycle();
   </script>
 </body>
