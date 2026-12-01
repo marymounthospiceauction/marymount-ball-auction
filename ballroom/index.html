@@ -7,7 +7,7 @@
 <title>Marymount Ballroom Display</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 /* Ballroom display, 2026. A copy of the Google Slides deck with real video and live bids.
    Every slide is drawn on a fixed 1920 x 1080 stage and scaled to fit the screen.
@@ -86,6 +86,7 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 .board.closing .hd{left:44px;right:44px;top:18px;height:122px;background:linear-gradient(180deg,#e2141b,#a8070c);border-radius:10px;box-shadow:0 0 0 3px #ffb4b4 inset}
 .board.closing .hd::before,.board.closing .hd::after{display:none}
 .board.closing .hd span{font-family:Calibri,Carlito,sans-serif;font-size:66px;color:#fff;letter-spacing:.02em}
+.board .pg{position:absolute;right:62px;bottom:6px;font-size:28px;font-weight:700;color:#111}
 .board .cols{position:absolute;left:42px;right:42px;top:130px;bottom:48px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .board .col{display:grid;grid-template-rows:repeat(8,1fr);background:#000}
 .board .row{display:grid;grid-template-columns:1fr 150px;border-bottom:1px solid #b99a4c}
@@ -102,12 +103,17 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 #closing.on{top:14px}
 #closed{position:absolute;left:0;right:0;bottom:0;z-index:15;height:84px;background:#000;color:#f8e3a0;font-weight:700;font-size:46px;display:none;align-items:center;justify-content:center;letter-spacing:.04em;border-top:4px solid #e6c77a}
 #closed.on{display:flex}
-#sold{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-  background:radial-gradient(circle at 50% 45%,rgba(40,32,14,.95),rgba(5,4,2,.97));opacity:0;pointer-events:none;transition:opacity .6s}
-#sold.on{opacity:1}
-#sold .s1{font-size:230px;font-weight:700;color:#f8e3a0;letter-spacing:.08em;line-height:1}
-#sold .s2{font-size:56px;color:#fff;text-transform:uppercase;max-width:1700px;text-align:center}
-#sold .s3{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:96px;color:#f8e3a0}
+/* Sold overlay: copied from tv_leadingbids.html, sized for the 1920 x 1080 stage */
+#sold{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,rgba(10,6,1,.6),rgba(0,0,0,.85));pointer-events:none}
+#sold.on{display:flex}
+#sold .card{text-align:center;animation:sold-drop .5s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes sold-drop{0%{transform:translateY(-60px) scale(.85);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+#sold .s1{font-family:'Great Vibes',cursive;font-size:256px;color:#f6d58b;line-height:.9;
+  text-shadow:0 0 30px rgba(245,200,66,1),0 0 60px rgba(245,170,30,.7),0 0 100px rgba(245,140,10,.4)}
+#sold .s2{font-family:Calibri,Carlito,Arial,sans-serif;font-size:45px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-top:8px;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+#sold .s3{font-family:Calibri,Carlito,Arial,sans-serif;font-size:115px;font-weight:900;color:#f6d58b;margin-top:5px;
+  text-shadow:0 0 20px rgba(245,200,66,.9),0 0 40px rgba(245,170,30,.5)}
 #cf{position:absolute;inset:0;z-index:21;pointer-events:none}
 #health{position:absolute;right:16px;bottom:8px;z-index:30;display:flex;align-items:center;gap:10px;font-size:20px;color:rgba(0,0,0,.55)}
 #health i{width:12px;height:12px;border-radius:50%;background:#2e9b4f}
@@ -121,7 +127,7 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
   <div id="layers"></div>
   <div id="closing">&#128680; AUCTION CLOSING SOON! GET YOUR FINAL BIDS IN! &#128680;</div>
   <div id="closed">THE SILENT AUCTION IS NOW CLOSED. THANK YOU FOR YOUR SUPPORT</div>
-  <div id="sold"><div class="s1">SOLD</div><div class="s2" id="soldName"></div><div class="s3" id="soldPrice"></div></div>
+  <div id="sold" role="status"><div class="card"><div class="s1">Sold!</div><div class="s2" id="soldName"></div><div class="s3" id="soldPrice"></div></div></div>
   <canvas id="cf" width="1920" height="1080"></canvas>
   <div id="health"><i></i><span id="hText"></span></div>
 </div>
@@ -136,7 +142,7 @@ const CFG = {
   SHEET_ID: '10AMh0CR18jXCpLnjq0JccpzttTEnc8Idb_caiu_EMMc',
   CTRL_GID: '752655290',
   ITEM_MS: 12000, STATIC_MS: 10000, BOARD_PAGE_MS: 10000, PER_PAGE: 16,
-  BIDS_MS: 5000, CTRL_MS: 2000, SOLD_MS: 8000,
+  BIDS_MS: 5000, CTRL_MS: 2000, SOLD_MS: 7000,
   CLOSING_ON_MS: 10000, CLOSING_OFF_MS: 30000
 };
 
@@ -349,10 +355,13 @@ function buildBoard(el){
     const r = boardRows().slice(p*CFG.PER_PAGE, (p+1)*CFG.PER_PAGE), h = Math.ceil(CFG.PER_PAGE/2);
     el.classList.toggle('closing', closingSoon);
     el.innerHTML = `<div class="hd"><span>${closingSoon ? '&#128680; AUCTION CLOSING SOON! GET YOUR FINAL BIDS IN! &#128680;' : closed ? 'Winning Bids' : 'Current Leading Bids'}</span></div>
-      <div class="cols"><div class="col">${r.slice(0,h).join('')}</div><div class="col">${r.slice(h).join('')}</div></div>`;
+      <div class="cols"><div class="col">${r.slice(0,h).join('')}</div><div class="col">${r.slice(h).join('')}</div></div><div class="pg">Page ${p+1} of ${pages}</div>`;
   };
   paint(); el._repaint = paint;
-  el._iv = setInterval(()=>{ p = (p+1) % pages; el.style.opacity = 0; setTimeout(()=>{ paint(); el.style.opacity = ''; }, 450); }, CFG.BOARD_PAGE_MS);
+  el._turn = step => { const np = p + step; if(np < 0 || np >= pages) return false;
+    p = np; el.style.opacity = 0; setTimeout(()=>{ paint(); el.style.opacity = ''; }, 450);
+    clearTimeout(timer); timer = setTimeout(()=>{ if(!paused) next(); }, (pages - p) * CFG.BOARD_PAGE_MS); return true; };
+  el._iv = setInterval(()=>{ if(p < pages-1){ p++; el.style.opacity = 0; setTimeout(()=>{ paint(); el.style.opacity = ''; }, 450); } }, CFG.BOARD_PAGE_MS);
   return pages * CFG.BOARD_PAGE_MS;
 }
 
@@ -378,18 +387,22 @@ let soldTimer = null;
 function showSold(item, price){
   paused = true; clearTimeout(timer);
   $('soldName').textContent = String(item).replace(/ /g,' ');
-  $('soldPrice').textContent = price ? 'Hammer price ' + eur(price) : '';
-  $('sold').classList.add('on'); confetti();
+  $('soldPrice').textContent = price ? eur(price) : '\u20ac0';
+  const so=$('sold'); so.classList.remove('on'); void so.offsetWidth; so.classList.add('on'); confetti();
   clearTimeout(soldTimer);
   soldTimer = setTimeout(()=>{ $('sold').classList.remove('on'); paused = false; next(); }, CFG.SOLD_MS);
 }
 function confetti(){
-  const c = $('cf'), x = c.getContext('2d'), cols = ['#f6dc94','#f5c842','#e8a820','#fff3b0','#c8832a','#ffffff','#ffd700'];
-  let ps = Array.from({length:260},()=>({x:Math.random()*1920,y:-20-Math.random()*300,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*360,vr:(Math.random()-.5)*8,w:8+Math.random()*12,h:4+Math.random()*7,c:cols[Math.floor(Math.random()*cols.length)],a:1}));
+  // Same particles as tv_leadingbids.html: 200 pieces, rectangles and circles
+  const c = $('cf'), x = c.getContext('2d'), CC = ['#f6d58b','#f5c842','#e8a820','#fff3b0','#c8832a','#ffffff','#ffe57a','#ffd700'];
+  let ps = Array.from({length:200},()=>({x:Math.random()*1920,y:-10-Math.random()*180,r:3+Math.random()*5,color:CC[Math.floor(Math.random()*CC.length)],
+    vx:(Math.random()-.5)*3,vy:2+Math.random()*3.5,rot:Math.random()*360,rotV:(Math.random()-.5)*6,shape:Math.random()>.5?'rect':'circle',
+    w:6+Math.random()*8,h:3+Math.random()*5,alpha:.85+Math.random()*.15}));
   const f = () => { x.clearRect(0,0,1920,1080);
-    ps.forEach(p=>{ x.save(); x.globalAlpha=p.a; x.fillStyle=p.c; x.translate(p.x,p.y); x.rotate(p.r*Math.PI/180); x.fillRect(-p.w/2,-p.h/2,p.w,p.h); x.restore();
-      p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.r+=p.vr; p.a-=.0035; });
-    ps = ps.filter(p=>p.a>0 && p.y<1120); if(ps.length) requestAnimationFrame(f); else x.clearRect(0,0,1920,1080); };
+    ps.forEach(p=>{ x.save(); x.globalAlpha=Math.max(0,p.alpha); x.fillStyle=p.color; x.translate(p.x,p.y); x.rotate(p.rot*Math.PI/180);
+      if(p.shape==='rect') x.fillRect(-p.w/2,-p.h/2,p.w,p.h); else { x.beginPath(); x.arc(0,0,p.r,0,Math.PI*2); x.fill(); }
+      x.restore(); p.x+=p.vx; p.y+=p.vy; p.rot+=p.rotV; p.vy+=.04; p.alpha-=.003; });
+    ps = ps.filter(p=>p.alpha>0 && p.y<1100); if(ps.length) requestAnimationFrame(f); else x.clearRect(0,0,1920,1080); };
   requestAnimationFrame(f);
 }
 
@@ -404,8 +417,9 @@ setInterval(health, 2000);
 
 /* ---------- KEYS: arrows skip, F fullscreen, S sells the lot on screen (demo only) ---------- */
 addEventListener('keydown', e=>{
-  if(e.key==='ArrowRight' && !paused) next(1);
-  if(e.key==='ArrowLeft' && !paused) next(-1);
+  const turn = step => cur && cur.t==='board' && cur.el._turn && cur.el._turn(step);
+  if(e.key==='ArrowRight' && !paused && !turn(1)) next(1);
+  if(e.key==='ArrowLeft' && !paused && !turn(-1)) next(-1);
   if(e.key==='f'||e.key==='F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(()=>{});
   if((e.key==='s'||e.key==='S') && !LIVE && cur && cur.lots && cur.lots.length){ const n=cur.lots[0], b=bids.get(n); if(b && !b.sold){ b.sold=true; repaint(); showSold(b.label, b.amt); } }
   if((e.key==='c'||e.key==='C') && !LIVE){ setClosing(!closingSoon); repaint(); }
