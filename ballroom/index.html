@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Marymount Ballroom Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Ballroom display, 2026. A copy of the Google Slides deck with real video and live bids.
+   Every slide is drawn on a fixed 1920 x 1080 stage and scaled to fit the screen.
+   Item text, photos and logos are fixed (deck.js). Bids, sales and banners are read live from the display sheet. */
+@font-face{font-family:Carlito;src:url(fonts/Carlito-Regular.ttf)}
+@font-face{font-family:Carlito;font-weight:700;src:url(fonts/Carlito-Bold.ttf)}
+@font-face{font-family:Carlito;font-style:italic;src:url(fonts/Carlito-Italic.ttf)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
+body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k,.5));overflow:hidden;background:#d9bf7f url(media/background.jpg) center/100% 100%}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;background:url(media/background.jpg) center/100% 100%}
+.scene.on{opacity:1}
+.abs{position:absolute}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Media */
+.media{position:absolute;overflow:hidden;background:#000}
+.media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media img.ph{opacity:0;transition:opacity 1s ease}
+.media img.ph.on{opacity:1}
+.piece{position:absolute;object-fit:fill}
+
+/* Bid box, as the deck */
+.bidbox{position:absolute;left:1031px;top:63px;width:783px;height:237px;border:16px solid #000;
+  background:linear-gradient(180deg,#fffdf0 0%,#fdeeb0 45%,#f8d567 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bidbox .amt{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:150px;line-height:1;color:#ea0a0a;white-space:nowrap}
+.bidbox .amt.small{font-size:96px}
+.bidlbl{position:absolute;left:1039px;top:312px;width:768px;height:133px;display:flex;align-items:center;justify-content:center;
+  font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:84px;color:#111;white-space:nowrap}
+.sold .bidbox{background:linear-gradient(180deg,#f2f2f2,#cfcfcf)}
+.sold .bidbox .amt{color:#3a3a3a}
+.stamp{position:absolute;left:1180px;top:110px;padding:2px 34px;border:8px solid #c8102e;color:#c8102e;font-weight:700;font-size:76px;letter-spacing:.08em;
+  transform:rotate(-10deg) scale(.4);opacity:0;transition:all .5s cubic-bezier(.2,1.6,.4,1);background:rgba(255,255,255,.82)}
+.sold .stamp{opacity:1;transform:rotate(-10deg) scale(1)}
+.live .bidbox .amt{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.bidbox.bump .amt{animation:pop .9s ease}
+@keyframes pop{35%{transform:scale(1.14)}}
+.bidbox .shine{position:absolute;top:0;bottom:0;width:35%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent)}
+.bidbox.bump .shine{animation:shine 1.4s ease 2}
+@keyframes shine{to{left:110%}}
+
+/* Black title band */
+.band{position:absolute;top:516px;height:146px;background:#000;display:flex;align-items:center;gap:0;
+  box-shadow:inset 0 6px 0 #000,inset 0 9px 0 #e6c77a,inset 0 -6px 0 #000,inset 0 -9px 0 #e6c77a}
+.band .no{flex:none;width:400px;padding-left:52px;font-size:58px;color:#f8e3a0;white-space:nowrap}
+.band .tt{flex:1;padding-right:40px;font-size:58px;color:#f8e3a0;white-space:nowrap;overflow:hidden}
+.band.center .tt{text-align:center;padding:0 40px}
+
+/* Bullets */
+.bul{position:absolute;left:38px;top:690px;width:1130px;height:372px;overflow:hidden}
+.bul ul{list-style:none;margin:0;padding:0}
+.bul li{position:relative;padding-left:84px;margin-bottom:22px;font-weight:700;font-size:var(--bf,27px);line-height:1.32;color:#111;text-transform:uppercase}
+.bul li::before{content:"\2605";position:absolute;left:4px;top:-.05em;font-size:1.25em}
+.bul .note{font-style:italic;font-weight:400;font-size:calc(var(--bf,27px)*.78);text-transform:uppercase;margin:6px 0 0 84px;color:#111}
+.kd{position:absolute;left:1208px;top:722px;width:601px;height:133px;display:flex;align-items:center;justify-content:center;
+  font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:76px;color:#111;white-space:nowrap}
+
+/* Graham Norton: three lots on one slide */
+.gn{position:absolute;left:845px;top:32px;width:1018px;height:470px;background:#000;padding:16px;display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
+.gn .r{display:grid;grid-template-columns:1fr 360px;gap:16px}
+.gn .c{background:linear-gradient(180deg,#fffdf0,#f8d567);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.gn .c.l{font-weight:700;font-size:38px;color:#e00;white-space:nowrap}
+.gn .c.a{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:92px;color:#ea0a0a;line-height:1}
+.gn .r.sold .c{background:linear-gradient(180deg,#f2f2f2,#cfcfcf)}
+.gn .r.sold .c.a{color:#3a3a3a;font-size:60px}
+.gn .r.live .c.a{animation:pulse 1.6s ease-in-out infinite}
+.gn .c.bump{animation:pop .9s ease}
+.gnlbl{position:absolute;left:1242px;top:494px;width:624px;height:133px;white-space:nowrap;display:flex;align-items:center;justify-content:center;font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:70px;color:#111}
+
+/* Leading bids board, as the deck */
+.board .hd{position:absolute;left:0;right:0;top:0;height:130px;display:flex;align-items:center;justify-content:center;gap:40px}
+.board .hd::before,.board .hd::after{content:"";height:5px;background:#111;flex:1;max-width:520px;margin:0 24px}
+.board .hd span{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:100px;color:#111;white-space:nowrap}
+.board.closing .hd{left:44px;right:44px;top:18px;height:122px;background:linear-gradient(180deg,#e2141b,#a8070c);border-radius:10px;box-shadow:0 0 0 3px #ffb4b4 inset}
+.board.closing .hd::before,.board.closing .hd::after{display:none}
+.board.closing .hd span{font-family:Calibri,Carlito,sans-serif;font-size:66px;color:#fff;letter-spacing:.02em}
+.board .cols{position:absolute;left:42px;right:42px;top:130px;bottom:48px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.board .col{display:grid;grid-template-rows:repeat(8,1fr);background:#000}
+.board .row{display:grid;grid-template-columns:1fr 150px;border-bottom:1px solid #b99a4c}
+.board .row:last-child{border-bottom:0}
+.board .row>div{display:flex;align-items:center;padding:0 8px;color:#f8e3a0;font-size:31px;line-height:1.15}
+.board .row>div:last-child{border-left:1px solid #b99a4c;justify-content:center;font-weight:700;white-space:nowrap}
+.board .row.sold>div{color:#9a9488}
+.board .row.sold>div:last-child{font-size:26px}
+.board .row.live>div:last-child{color:#ff5b5b;animation:pulse 1.6s ease-in-out infinite}
+
+/* Banners and overlays */
+#closing{position:absolute;left:50%;top:-140px;transform:translateX(-50%);z-index:15;width:1840px;height:116px;background:linear-gradient(180deg,#e2141b,#a8070c);border-radius:10px;
+  color:#fff;font-weight:700;font-size:62px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:top .6s ease}
+#closing.on{top:14px}
+#closed{position:absolute;left:0;right:0;bottom:0;z-index:15;height:84px;background:#000;color:#f8e3a0;font-weight:700;font-size:46px;display:none;align-items:center;justify-content:center;letter-spacing:.04em;border-top:4px solid #e6c77a}
+#closed.on{display:flex}
+#sold{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:radial-gradient(circle at 50% 45%,rgba(40,32,14,.95),rgba(5,4,2,.97));opacity:0;pointer-events:none;transition:opacity .6s}
+#sold.on{opacity:1}
+#sold .s1{font-size:230px;font-weight:700;color:#f8e3a0;letter-spacing:.08em;line-height:1}
+#sold .s2{font-size:56px;color:#fff;text-transform:uppercase;max-width:1700px;text-align:center}
+#sold .s3{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:96px;color:#f8e3a0}
+#cf{position:absolute;inset:0;z-index:21;pointer-events:none}
+#health{position:absolute;right:16px;bottom:8px;z-index:30;display:flex;align-items:center;gap:10px;font-size:20px;color:rgba(0,0,0,.55)}
+#health i{width:12px;height:12px;border-radius:50%;background:#2e9b4f}
+#health.amber i{background:#d98a13}#health.red i{background:#c8102e}
+#health.red span{color:#c8102e;font-weight:700}
+@media (prefers-reduced-motion:reduce){.bidbox.bump .amt,.bidbox.bump .shine{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div id="layers"></div>
+  <div id="closing">&#128680; AUCTION CLOSING SOON! GET YOUR FINAL BIDS IN! &#128680;</div>
+  <div id="closed">THE SILENT AUCTION IS NOW CLOSED. THANK YOU FOR YOUR SUPPORT</div>
+  <div id="sold"><div class="s1">SOLD</div><div class="s2" id="soldName"></div><div class="s3" id="soldPrice"></div></div>
+  <canvas id="cf" width="1920" height="1080"></canvas>
+  <div id="health"><i></i><span id="hText"></span></div>
+</div>
+<script src="deck.js"></script>
+<script>
+{
+/* SETTINGS */
+const q = new URLSearchParams(location.search);
+const onSite = /marymountauction2026\.ie$|github\.io$/.test(location.hostname);
+const LIVE = q.get('mode') ? q.get('mode') === 'live' : onSite;   // live on the auction site, demo anywhere else
+const CFG = {
+  SHEET_ID: '10AMh0CR18jXCpLnjq0JccpzttTEnc8Idb_caiu_EMMc',
+  CTRL_GID: '752655290',
+  ITEM_MS: 12000, STATIC_MS: 10000, BOARD_PAGE_MS: 10000, PER_PAGE: 16,
+  BIDS_MS: 5000, CTRL_MS: 2000, SOLD_MS: 8000,
+  CLOSING_ON_MS: 10000, CLOSING_OFF_MS: 30000
+};
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), layers = $('layers');
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const norm = s => String(s ?? '').replace(/ /g,' ').trim().toUpperCase();
+const num = s => { const n = Number(String(s ?? '').replace(/[^0-9.]/g,'')); return Number.isFinite(n) ? n : 0; };
+const eur = n => '€' + new Intl.NumberFormat('en-IE',{maximumFractionDigits:0}).format(n);
+const pad = n => String(n).padStart(2,'0');
+const px = (b,i) => [b[0]*1920, b[1]*1080, b[2]*1920, b[3]*1080].map(Math.round)[i];
+const box = b => `left:${px(b,0)}px;top:${px(b,1)}px;width:${px(b,2)}px;height:${px(b,3)}px`;
+function fit(){ stage.style.setProperty('--k', Math.min(innerWidth/1920, innerHeight/1080)); }
+addEventListener('resize', fit); fit();
+
+/* BIDS: item number -> {amt, live, sold, label} */
+const bids = new Map();
+let lastOk = 0, closingSoon = false, closed = false;
+
+/* ---------- LIVE DATA: same endpoints and rules as tv_leadingbids_carousel.html ---------- */
+const gviz = (sheet, extra='') => `https://docs.google.com/spreadsheets/d/${CFG.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheet)}${extra}&cacheBust=${Date.now()}`;
+function parseCsv(text){
+  const p=[[]]; let qt=false;
+  for(let c=0;c<text.length;c++){ const cc=text[c], nc=text[c+1];
+    if(cc==='"'){ if(qt&&nc==='"'){p[p.length-1][p[p.length-1].length-1]+='"';c++;} else qt=!qt; }
+    else if(cc===','&&!qt) p[p.length-1].push('');
+    else if((cc==='\r'||cc==='\n')&&!qt){ if(cc==='\r'&&nc==='\n')c++; p.push([]); }
+    else { if(!p[p.length-1].length)p[p.length-1].push(''); p[p.length-1][p[p.length-1].length-1]+=cc; } }
+  return p.filter(r=>r.length&&r.some(x=>x.trim()!==''));
+}
+async function getCsv(url){ const r = await fetch(url,{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); return parseCsv(await r.text()); }
+function locate(rows){
+  for(let r=0;r<Math.min(rows.length,10);r++){
+    const cells=rows[r].map(norm), descCols=[];
+    cells.forEach((v,i)=>{ if(v.endsWith('ITEM DESCRIPTION')) descCols.push(i); });
+    if(!descCols.length) continue;
+    const d=descCols[0], end=descCols[1] ?? cells.length; let bid=-1, live=-1, sold=-1;
+    for(let i=d+1;i<end;i++){ if(cells[i]==='LEADING BID')bid=i; if(cells[i]==='LIVE STATUS')live=i; if(cells[i]==='SOLD STATUS')sold=i; }
+    if(bid>-1) return {h:r,d,bid,live,sold};
+  }
+  return null;
+}
+async function loadBids(){
+  const rows = await getCsv(gviz('DISPLAY')); const c = locate(rows);
+  if(!c) throw new Error('DISPLAY headers not found');
+  let seen = 0;
+  rows.slice(c.h+1).forEach(r=>{
+    const desc = String(r[c.d] ?? '').replace(/ /g,' ').replace(/[‐-―−]/g,'-').trim();
+    const m = desc.match(/^ITEM\s*0*(\d+)\s*-?\s*(.*)$/i); if(!m) return;
+    // Exact matches: "NOT LIVE" and "NOT SOLD" contain the positive word.
+    setBid(+m[1], { amt:num(r[c.bid]), live:norm(r[c.live])==='LIVE', sold:norm(r[c.sold])==='SOLD', label:desc.replace(/\*+\s*SOLD\s*\*+/i,'').trim() });
+    seen++;
+  });
+  if(!seen) throw new Error('DISPLAY returned no lots');
+  lastOk = Date.now();
+}
+const ctrlKey = v => String(v ?? '').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const isOn = v => ['ON','TRUE','YES','1'].includes(String(v ?? '').toUpperCase().trim());
+let soldPrimed = false, lastSoldKey = '';
+async function loadControl(){
+  let rows;
+  try { rows = await getCsv(gviz('CONTROL','&range=A1:B10&headers=0')); if(!rows.length) throw new Error('empty'); }
+  catch(e){ rows = await getCsv(`https://docs.google.com/spreadsheets/d/${CFG.SHEET_ID}/export?format=csv&gid=${CFG.CTRL_GID}&range=A1:B10&cacheBust=${Date.now()}`); }
+  const ctrl = {}; rows.forEach(r=>{ const k=ctrlKey(r[0]); if(k) ctrl[k]=String(r[1] ?? '').trim(); });
+  setClosed(isOn(ctrl.AUCTIONCLOSED));
+  setClosing(!closed && isOn(ctrl.CLOSINGSOON));
+  const item = ctrl.SOLDITEM || '', price = ctrl.SOLDPRICE || '';
+  if(!item || !price){ soldPrimed = true; return; }
+  const key = item+'::'+price;
+  // First read only records what is there, so a reload never replays a sale.
+  if(!soldPrimed){ soldPrimed = true; lastSoldKey = key; return; }
+  if(key !== lastSoldKey){ lastSoldKey = key; showSold(item, num(price)); }
+}
+
+function setBid(n, b){
+  const old = bids.get(n);
+  bids.set(n, b);
+  if(old && b.amt > old.amt && !b.sold) bump(n);
+}
+
+/* ---------- DEMO: sample bids so the page runs anywhere ---------- */
+function startDemo(){
+  BOARD_LABELS.forEach(([n,label],i)=> bids.set(n,{amt: i%6===5 ? 0 : 100*(n*3+5), live:false, sold:false, label}));
+  lastOk = Date.now();
+  setInterval(()=>{
+    const n = (Math.random()<.5 && cur && cur.lots && cur.lots.length) ? cur.lots[Math.floor(Math.random()*cur.lots.length)] : 1+Math.floor(Math.random()*47);
+    const b = bids.get(n); if(!b || b.sold) return;
+    setBid(n, {...b, amt:(b.amt||400) + 50*(1+Math.floor(Math.random()*4))});
+    lastOk = Date.now(); repaint();
+  }, 6000);
+}
+
+/* ---------- SEQUENCE: cover, sponsors, how to bid, lots, and the bids board where the deck has it ---------- */
+const byN = new Map(DECK.map(d=>[d.n,d]));
+function buildSeq(){
+  const s = [{t:'static',src:'media/slide1.jpg'},{t:'static',src:'media/slide2.jpg'},{t:'static',src:'media/slide3.jpg'}];
+  const order = DECK.map(d=>d.n);
+  order.forEach(n=>{ s.push({t:'item',n}); if(n===13||n===26||n===39) s.push({t:'board'}); });
+  return s;
+}
+const SEQ = buildSeq();
+let pos = -1, timer = null, paused = false, cur = null;
+function next(step=1){
+  clearTimeout(timer);
+  pos = (pos + step + SEQ.length) % SEQ.length;
+  show(SEQ[pos]);
+}
+function show(s){
+  const old = [...layers.children];
+  const el = document.createElement('section');
+  let ms, lots = [];
+  if(s.t==='static'){ ms = CFG.STATIC_MS; el.className='scene'; el.innerHTML = `<img class="full" src="${s.src}" alt="">`; }
+  else if(s.t==='item'){ ms = CFG.ITEM_MS; lots = buildItem(el, byN.get(s.n)); }
+  else { ms = buildBoard(el); }
+  cur = {...s, el, lots};
+  layers.appendChild(el);
+  old.forEach(o=>{ o.classList.remove('on'); setTimeout(()=>release(o), 700); });
+  setTimeout(()=>{ el.classList.add('on'); const v=el.querySelector('video'); if(v){ v.currentTime=0; v.play().catch(()=>{}); } }, old.length ? 450 : 30);
+  warmNext();
+  timer = setTimeout(()=>{ if(!paused) next(); }, ms);
+}
+function release(o){ o.querySelectorAll('video').forEach(v=>{ v.pause(); v.removeAttribute('src'); v.load(); }); clearInterval(o._iv); o.remove(); }
+function warmNext(){
+  for(let i=1;i<=2;i++){ const s = SEQ[(pos+i)%SEQ.length]; const d = s.t==='item' && byN.get(s.n);
+    if(d && d.video) fetch(`media/${d.video}.mp4`).catch(()=>{}); }
+}
+
+/* ---------- ITEM SLIDE ---------- */
+function buildItem(el, d){
+  el.className = 'scene item';
+  const isGN = !!d.lots;
+  let media = '';
+  if(d.main){
+    let inner;
+    if(d.video) inner = `<video muted loop playsinline disablepictureinpicture preload="auto" src="media/${esc(d.video)}.mp4"></video>`;
+    else if(d.photos) inner = d.photos.map((f,i)=>`<img class="ph${i?'':' on'}" src="${esc(f)}" alt="">`).join('');
+    else inner = `<img src="${esc(d.main.f)}" alt="">`;
+    media = `<div class="media" style="${box(d.main.b)}">${inner}</div>`;
+  }
+  const pieces = d.pieces.map(p=>`<img class="piece" style="${box(p.b)}" src="${esc(p.f)}" alt="">`).join('');
+  const logos = d.logos.map(p=>`<img class="piece" style="${box(p.b)}" src="${esc(p.f)}" alt="">`).join('');
+  const bl = d.band[0]*1920, br = d.band[1]*1920;
+  const band = isGN
+    ? `<div class="band center" style="left:${bl}px;width:${br-bl}px"><span class="tt">${esc(d.title)}</span></div>`
+    : `<div class="band" style="left:${bl}px;width:${br-bl}px"><span class="no">ITEM ${pad(d.n)}</span><span class="tt">${esc(d.title)}</span></div>`;
+  const bullets = `<div class="bul"><ul>${d.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${d.notes.map(n=>`<div class="note">*${esc(n)}</div>`).join('')}</div>`;
+  const kd = d.kd ? `<div class="kd">Kindly donated by</div>` : '';
+  let bid;
+  if(isGN){
+    bid = `<div class="gn">${d.lots.map(([n,l])=>`<div class="r" data-n="${n}"><div class="c l">${esc(l)}</div><div class="c a"></div></div>`).join('')}</div><div class="gnlbl">Current Leading Bids</div>`;
+  } else {
+    bid = `<div class="bidbox"><span class="amt"></span><i class="shine"></i></div><div class="stamp">SOLD</div><div class="bidlbl"></div>`;
+  }
+  el.innerHTML = media + pieces + band + bullets + kd + logos + bid;
+  el._d = d;
+  paintItem(el);
+  requestAnimationFrame(()=>fitText(el));
+  if(d.photos){ const ims=[...el.querySelectorAll('.ph')]; let i=0; el._iv=setInterval(()=>{ ims[i].classList.remove('on'); i=(i+1)%ims.length; ims[i].classList.add('on'); }, CFG.ITEM_MS/ims.length); }
+  const v = el.querySelector('video'); if(v) v.addEventListener('error',()=>{ v.replaceWith(Object.assign(document.createElement('img'),{src:d.main.f})); });
+  return isGN ? d.lots.map(l=>l[0]) : [d.n];
+}
+function amountText(b){
+  if(!b) return {t:'', cls:''};
+  if(b.sold) return {t: b.amt ? eur(b.amt) : 'Sold', cls:''};
+  if(b.live) return {t:'Live Auction', cls:'small'};
+  if(b.amt>0) return {t:eur(b.amt), cls:''};
+  return {t:'No bids yet', cls:'small'};
+}
+function paintItem(el){
+  const d = el._d;
+  if(d.lots){
+    el.querySelectorAll('.gn .r').forEach(r=>{
+      const b = bids.get(+r.dataset.n), a = r.querySelector('.c.a');
+      r.classList.toggle('sold', !!(b && b.sold)); r.classList.toggle('live', !!(b && b.live && !b.sold));
+      a.textContent = b ? (b.sold ? (b.amt ? 'SOLD ' + eur(b.amt) : 'SOLD') : b.live ? 'LIVE' : b.amt>0 ? eur(b.amt) : '€0') : '';
+    });
+    return;
+  }
+  const b = bids.get(d.n), a = amountText(b), amt = el.querySelector('.bidbox .amt');
+  amt.textContent = a.t; amt.className = 'amt ' + a.cls;
+  el.classList.toggle('sold', !!(b && b.sold)); el.classList.toggle('live', !!(b && b.live && !b.sold));
+  el.querySelector('.bidlbl').textContent = b && b.sold ? 'Sold' : closed ? 'Winning Bid' : 'Current Leading Bid';
+}
+function fitText(el){
+  const t = el.querySelector('.band .tt'); if(t){ let s=58; while(t.scrollWidth>t.clientWidth+1 && s>34){ s-=2; t.style.fontSize=s+'px'; } }
+  const u = el.querySelector('.bul'); let f=31; u.style.setProperty('--bf',f+'px');
+  while(u.scrollHeight>u.clientHeight+1 && f>20){ f-=1; u.style.setProperty('--bf',f+'px'); }
+}
+function bump(n){
+  if(!cur || !cur.el || !cur.lots || !cur.lots.includes(n)) return;
+  const t = cur.el._d && cur.el._d.lots ? cur.el.querySelector(`.gn .r[data-n="${n}"] .c.a`) : cur.el.querySelector('.bidbox');
+  if(!t) return; t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump');
+}
+
+/* ---------- LEADING BIDS BOARD ---------- */
+function boardRows(){
+  const labels = new Map(BOARD_LABELS);
+  bids.forEach((b,n)=>{ if(!labels.has(n) && b.label) labels.set(n, b.label); });
+  return [...labels.keys()].sort((a,b)=>a-b).map(n=>{
+    const b = bids.get(n); let cls='', a='';
+    if(b){ if(b.sold){ cls='sold'; a = b.amt ? 'SOLD ' + eur(b.amt) : 'SOLD'; } else if(b.live){ cls='live'; a='LIVE'; } else a = eur(b.amt||0); }
+    return `<div class="row ${cls}"><div>${esc(labels.get(n))}</div><div>${esc(a)}</div></div>`;
+  });
+}
+function buildBoard(el){
+  el.className = 'scene board' + (closingSoon ? ' closing' : '');
+  const pages = Math.max(1, Math.ceil(boardRows().length / CFG.PER_PAGE));
+  let p = 0;
+  const paint = () => {
+    const r = boardRows().slice(p*CFG.PER_PAGE, (p+1)*CFG.PER_PAGE), h = Math.ceil(CFG.PER_PAGE/2);
+    el.classList.toggle('closing', closingSoon);
+    el.innerHTML = `<div class="hd"><span>${closingSoon ? '&#128680; AUCTION CLOSING SOON! GET YOUR FINAL BIDS IN! &#128680;' : closed ? 'Winning Bids' : 'Current Leading Bids'}</span></div>
+      <div class="cols"><div class="col">${r.slice(0,h).join('')}</div><div class="col">${r.slice(h).join('')}</div></div>`;
+  };
+  paint(); el._repaint = paint;
+  el._iv = setInterval(()=>{ p = (p+1) % pages; el.style.opacity = 0; setTimeout(()=>{ paint(); el.style.opacity = ''; }, 450); }, CFG.BOARD_PAGE_MS);
+  return pages * CFG.BOARD_PAGE_MS;
+}
+
+function repaint(){
+  if(!cur || !cur.el) return;
+  if(cur.t==='item') paintItem(cur.el);
+  if(cur.t==='board' && cur.el._repaint) cur.el._repaint();
+}
+
+/* ---------- BANNERS ---------- */
+let closingTimer = null;
+function setClosing(on){
+  if(on === closingSoon) return;
+  closingSoon = on; clearTimeout(closingTimer); $('closing').classList.remove('on');
+  if(!on) return;
+  const tick = show => { $('closing').classList.toggle('on', show && cur && cur.t!=='board'); closingTimer = setTimeout(()=>tick(!show), show ? CFG.CLOSING_ON_MS : CFG.CLOSING_OFF_MS); };
+  tick(true);
+}
+function setClosed(on){ if(on===closed) return; closed = on; $('closed').classList.toggle('on', on); repaint(); }
+
+/* ---------- SOLD OVERLAY ---------- */
+let soldTimer = null;
+function showSold(item, price){
+  paused = true; clearTimeout(timer);
+  $('soldName').textContent = String(item).replace(/ /g,' ');
+  $('soldPrice').textContent = price ? 'Hammer price ' + eur(price) : '';
+  $('sold').classList.add('on'); confetti();
+  clearTimeout(soldTimer);
+  soldTimer = setTimeout(()=>{ $('sold').classList.remove('on'); paused = false; next(); }, CFG.SOLD_MS);
+}
+function confetti(){
+  const c = $('cf'), x = c.getContext('2d'), cols = ['#f6dc94','#f5c842','#e8a820','#fff3b0','#c8832a','#ffffff','#ffd700'];
+  let ps = Array.from({length:260},()=>({x:Math.random()*1920,y:-20-Math.random()*300,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*360,vr:(Math.random()-.5)*8,w:8+Math.random()*12,h:4+Math.random()*7,c:cols[Math.floor(Math.random()*cols.length)],a:1}));
+  const f = () => { x.clearRect(0,0,1920,1080);
+    ps.forEach(p=>{ x.save(); x.globalAlpha=p.a; x.fillStyle=p.c; x.translate(p.x,p.y); x.rotate(p.r*Math.PI/180); x.fillRect(-p.w/2,-p.h/2,p.w,p.h); x.restore();
+      p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.r+=p.vr; p.a-=.0035; });
+    ps = ps.filter(p=>p.a>0 && p.y<1120); if(ps.length) requestAnimationFrame(f); else x.clearRect(0,0,1920,1080); };
+  requestAnimationFrame(f);
+}
+
+/* ---------- DATA HEALTH: small dot, bottom right. Amber after 20 s without fresh bids, red after 60 s ---------- */
+function health(){
+  const h = $('health'), age = (Date.now()-lastOk)/1000;
+  h.className = age > 60 ? 'red' : age > 20 ? 'amber' : '';
+  const t = lastOk ? new Date(lastOk).toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'}) : 'never';
+  $('hText').textContent = (LIVE ? '' : 'Demo bids. ') + (age > 20 ? `Bids last updated ${t}` : '');
+}
+setInterval(health, 2000);
+
+/* ---------- KEYS: arrows skip, F fullscreen, S sells the lot on screen (demo only) ---------- */
+addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight' && !paused) next(1);
+  if(e.key==='ArrowLeft' && !paused) next(-1);
+  if(e.key==='f'||e.key==='F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(()=>{});
+  if((e.key==='s'||e.key==='S') && !LIVE && cur && cur.lots && cur.lots.length){ const n=cur.lots[0], b=bids.get(n); if(b && !b.sold){ b.sold=true; repaint(); showSold(b.label, b.amt); } }
+  if((e.key==='c'||e.key==='C') && !LIVE){ setClosing(!closingSoon); repaint(); }
+});
+addEventListener('dblclick', ()=>{ (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(()=>{}); });
+
+/* ---------- START ---------- */
+async function start(){
+  if(!LIVE){ startDemo(); next(); return; }
+  // A failed poll keeps the last good values on screen; the health dot shows how old they are.
+  const safe = (fn, label) => async () => { try { await fn(); repaint(); } catch(e){ console.warn(label, e.message); } };
+  await safe(loadBids,'DISPLAY')(); await safe(loadControl,'CONTROL')();
+  let busy = false;
+  setInterval(async()=>{ if(busy) return; busy = true; await safe(loadBids,'DISPLAY')(); busy = false; }, CFG.BIDS_MS);
+  let cbusy = false;
+  setInterval(async()=>{ if(cbusy) return; cbusy = true; await safe(loadControl,'CONTROL')(); cbusy = false; }, CFG.CTRL_MS);
+  next();
+}
+document.fonts.ready.then(start);
+}
+</script>
+</body>
+</html>
