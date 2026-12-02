@@ -268,6 +268,19 @@
       color: #c39243;
     }
 
+    /* Refresh and Change Item side by side, so the card is no taller
+       and Submit still fits on one phone screen. */
+    .item-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .change-item-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     .change-item-btn {
       width: 100%;
       padding: 6px;
@@ -441,7 +454,10 @@
                   <div id="itemCardBid" class="item-card-column-value item-card-bid"></div>
                 </div>
               </div>
-              <button type="button" id="changeItemBtn" class="change-item-btn">Change Item</button>
+              <div class="item-card-actions">
+                <button type="button" id="refreshBidsBtn" class="change-item-btn">Refresh Bid</button>
+                <button type="button" id="changeItemBtn" class="change-item-btn">Change Item</button>
+              </div>
             </div>
           </div>
           
@@ -590,6 +606,7 @@ Marymount Ball Committee`;
     const viewLeadingBidsBtnEl = document.getElementById("viewLeadingBidsBtn");
 
     const itemErrorEl = document.getElementById("itemError");
+    const refreshBidsBtnEl = document.getElementById("refreshBidsBtn");
     const bidErrorEl = document.getElementById("bidError");
     const nameErrorEl = document.getElementById("nameError");
     const mobileErrorEl = document.getElementById("mobileError");
@@ -1088,6 +1105,12 @@ Marymount Ball Committee`;
         }
 
         showBidError(error.message || "Your bid could not be submitted.");
+
+        // The server said the bid was too low, so this page is out of date.
+        // Fetch the real leading bid so the card matches the message.
+        if (/must be higher/i.test(String(error.message || ""))) {
+          refreshBids();
+        }
       } finally {
         clearTimeout(slowTimer);
         submitBtnEl.disabled = false;
@@ -1151,6 +1174,79 @@ Marymount Ball Committee`;
       return amount;
     }
 
+    /**
+     * Fetches the latest leading bids and redraws the item card, keeping
+     * the selected item and everything the guest has typed. The page
+     * otherwise shows the bids from when it was opened.
+     *
+     * Sends no token: the outbid link prefill is not needed again, and the
+     * token lookup reads all of ALL_BIDS. The token stays in its hidden
+     * field for the bid itself.
+     */
+    let refreshing = false;
+    async function refreshBids() {
+      if (refreshing) return;
+      refreshing = true;
+
+      const keepNumber = itemNumberEl.value;
+      refreshBidsBtnEl.disabled = true;
+      refreshBidsBtnEl.textContent = "Refreshing...";
+      let label = "Refresh Bid";
+
+      try {
+        const result = await apiRequest({ action: "getFormData", token: "" });
+
+        if (!result.ok) {
+          if (isClosedMessage(result.message)) {
+            showClosedScreen(DEFAULT_CLOSED_MESSAGE);
+            return;
+          }
+          throw new Error(result.message || "");
+        }
+
+        const items = (result.data && result.data.items) || [];
+        buildItemDropdown(items, "", keepNumber);
+        hideError(itemErrorEl);
+
+        if (keepNumber && itemEl.selectedIndex > 0) {
+          itemEl.onchange();
+
+          // Recheck what is already typed against the new leading bid.
+          hideError(bidErrorEl);
+          const currentLeading = Number(itemEl.dataset.currentLeadingBid || 0);
+          const winnerCount = Number(itemEl.dataset.winnerCount || 1);
+          const bidClean = getCleanBidAmount();
+          if (bidClean && currentLeading && Number(bidClean) <= currentLeading) {
+            showError(bidErrorEl, bidTooLowMessage(currentLeading, winnerCount));
+          }
+          label = "Updated";
+        } else {
+          // The item has left the form, usually because it went live.
+          document.getElementById("itemSelectMode").style.display = "block";
+          document.getElementById("itemCardMode").style.display = "none";
+          delete itemEl.dataset.currentLeadingBid;
+          delete itemEl.dataset.winnerCount;
+          if (keepNumber) {
+            showError(itemErrorEl, "This item is no longer taking bids here. Please choose another item.");
+          }
+        }
+      } catch (error) {
+        if (isClosedMessage(error.message)) {
+          showClosedScreen(DEFAULT_CLOSED_MESSAGE);
+          return;
+        }
+        label = "Try again";
+      } finally {
+        refreshing = false;
+        refreshBidsBtnEl.disabled = false;
+        refreshBidsBtnEl.textContent = label;
+        if (label !== "Refresh Bid") {
+          setTimeout(function () { refreshBidsBtnEl.textContent = "Refresh Bid"; }, 2500);
+        }
+      }
+    }
+
+    refreshBidsBtnEl.addEventListener("click", refreshBids);
     submitBtnEl.addEventListener("click", submitBid);
     anotherBidBtnEl.addEventListener("click", placeAnotherBid);
 
