@@ -22,8 +22,8 @@ const DECK = [
 "b": [
 0.0082,
 0.0146,
-0.4495,
-0.4496
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -36,7 +36,7 @@ const DECK = [
 ],
 "kd": true,
 "band": [
-0.0,
+0,
 0.7425
 ],
 "title": "WIMBLEDON 2027 VIP CENTRE COURT",
@@ -62,10 +62,10 @@ const DECK = [
 "main": {
 "f": "crops/i2_main.jpg",
 "b": [
-0.0212,
-0.0328,
-0.4283,
-0.4277
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -79,7 +79,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.2623,
-1.0
+1
 ],
 "title": "HOUSTON ASTROS FIRST PITCH",
 "board": "HOUSTON ASTROS FIRST PITCH",
@@ -104,10 +104,10 @@ const DECK = [
 "main": {
 "f": "crops/i3_main.jpg",
 "b": [
-0.0123,
-0.0304,
-0.4119,
-0.4107
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -118,7 +118,7 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.75
 ],
 "title": "MADRID 2027 FORMULA 1",
@@ -144,10 +144,10 @@ const DECK = [
 "main": {
 "f": "crops/i4_main.jpg",
 "b": [
-0.0116,
-0.0231,
-0.418,
-0.4241
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -159,19 +159,19 @@ const DECK = [
 "kd": true,
 "band": [
 0.2384,
-1.0
+1
 ],
 "title": "JUNIOR RYDER CUP PACKAGE",
 "board": "JUNIOR RYDER CUP PACKAGE",
 "secs": 17.4,
 "photos": [
-  "media/item04_1.jpg",
-  "media/item04_2.jpg",
-  "media/item04_3.jpg",
-  "media/item04_4.jpg",
-  "media/item04_5.jpg",
-  "media/item04_6.jpg",
-  "media/item04_7.jpg"
+"media/item04_1.jpg",
+"media/item04_2.jpg",
+"media/item04_3.jpg",
+"media/item04_4.jpg",
+"media/item04_5.jpg",
+"media/item04_6.jpg",
+"media/item04_7.jpg"
 ]
 },
 {
@@ -221,10 +221,10 @@ const DECK = [
 "main": {
 "f": "crops/i5_main.jpg",
 "b": [
-0.0157,
-0.0425,
-0.3928,
-0.3925
+0.0102,
+0.0231,
+0.3941,
+0.4192
 ]
 },
 "bullets": [
@@ -237,7 +237,7 @@ const DECK = [
 ],
 "kd": true,
 "band": [
-0.0,
+0,
 0.9064
 ],
 "title": "REAL MADRID vs ATLÉTICO MADRID VIP TICKETS",
@@ -265,8 +265,8 @@ const DECK = [
 "b": [
 0.0082,
 0.0146,
-0.4214,
-0.4277
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -280,11 +280,11 @@ const DECK = [
 "kd": true,
 "band": [
 0.2186,
-1.0
+1
 ],
 "title": "GOODWOOD FESTIVAL OF SPEED",
 "board": "GOODWOOD FESTIVAL OF SPEED",
-"secs": 12.0
+"secs": 12
 },
 {
 "n": 7,
@@ -328,7 +328,7 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.7514
 ],
 "title": "WINE LOVERS BARCELONA TRIP",
@@ -382,9 +382,9 @@ const DECK = [
 "main": {
 "f": "crops/i8_main.jpg",
 "b": [
-0.0116,
+0.0102,
 0.0231,
-0.3934,
+0.3941,
 0.4192
 ]
 },
@@ -399,7 +399,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.2117,
-1.0
+1
 ],
 "title": "LIVERPOOL vs HULL VIP TICKETS",
 "board": "LIVERPOOL vs HULL VIP TICKETS",
@@ -424,10 +424,10 @@ const DECK = [
 "main": {
 "f": "crops/i9_main.jpg",
 "b": [
-0.0171,
-0.0316,
-0.3934,
-0.4131
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -440,7 +440,7 @@ const DECK = [
 ],
 "kd": true,
 "band": [
-0.0,
+0,
 0.7022
 ],
 "title": "NIGHT AT THE 3ARENA",
@@ -467,8 +467,8 @@ const DECK = [
 "b": [
 0.0082,
 0.0146,
-0.4549,
-0.4544
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -480,11 +480,11 @@ const DECK = [
 "kd": true,
 "band": [
 0.2022,
-1.0
+1
 ],
 "title": "CORK HARBOUR FLIGHT EXPERIENCE",
 "board": "CORK HARBOUR FLIGHT EXPERIENCE",
-"secs": 8.0
+"secs": 8
 },
 {
 "n": 11,
@@ -515,10 +515,10 @@ const DECK = [
 "main": {
 "f": "crops/i11_main.jpg",
 "b": [
-0.0109,
-0.0231,
-0.3941,
-0.4192
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -531,7 +531,7 @@ const DECK = [
 ],
 "kd": true,
 "band": [
-0.0,
+0,
 0.6414
 ],
 "title": "EU COMMISSIONER DINNER",
@@ -572,7 +572,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.2985,
-1.0
+1
 ],
 "title": "MONACO 2027 FORMULA 1",
 "board": "MONACO 2027 FORMULA 1",
@@ -586,10 +586,10 @@ const DECK = [
 {
 "f": "crops/i13_p0.jpg",
 "photos": [
-  "media/item13_p1.jpg",
-  "media/item13_p2.jpg",
-  "media/item13_p1.jpg",
-  "media/item13_p2.jpg"
+"media/item13_p1.jpg",
+"media/item13_p2.jpg",
+"media/item13_p1.jpg",
+"media/item13_p2.jpg"
 ],
 "b": [
 0.013,
@@ -657,34 +657,34 @@ const DECK = [
 ],
 "kd": true,
 "band": [
-0.0,
+0,
 0.9317
 ],
 "title": "CAOIMHÍN KELLEHER MATCH PLUS MEET & GREET",
 "board": "CAOIMHÍN KELLEHER MATCH PLUS MEET & GREET",
-"secs": 16.0,
+"secs": 16,
 "photos": [
-  "media/item13_q1.jpg",
-  "media/item13_k2.jpg",
-  "media/item13_q3.jpg",
-  "media/item13_k3.jpg",
-  "media/item13_q2.jpg",
-  "media/item13_k4.jpg"
+"media/item13_q1.jpg",
+"media/item13_k2.jpg",
+"media/item13_q3.jpg",
+"media/item13_k3.jpg",
+"media/item13_q2.jpg",
+"media/item13_k4.jpg"
 ]
 },
 {
 "n": 14,
 "slide": 23,
-"video": "Robbie",
+"video": "Robbie_wide",
 "pieces": [],
 "logos": [],
 "main": {
 "f": "crops/i14_main.jpg",
 "b": [
-0.0423,
+0.0082,
 0.0146,
-0.3415,
-0.4557
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -696,7 +696,7 @@ const DECK = [
 "kd": false,
 "band": [
 0.0587,
-1.0
+1
 ],
 "title": "ROBBIE WILLIAMS at THOMOND PARK",
 "board": "ROBBIE WILLIAMS at THOMOND PARK",
@@ -735,7 +735,7 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.9542
 ],
 "title": "LISMORE CASTLE DINNER & OPERA",
@@ -770,10 +770,10 @@ const DECK = [
 "main": {
 "f": "crops/i16_main.jpg",
 "b": [
-0.0143,
-0.0255,
-0.4262,
-0.4156
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -785,21 +785,21 @@ const DECK = [
 "kd": true,
 "band": [
 0.0772,
-1.0
+1
 ],
 "title": "BALLYMALOE COOKING EXPERIENCE",
 "board": "BALLYMALOE COOKING EXPERIENCE",
 "secs": 19.4,
 "photos": [
-  "media/item16_1.jpg",
-  "media/item16_2.jpg",
-  "media/item16_3.jpg",
-  "media/item16_4.jpg",
-  "media/item16_5.jpg",
-  "media/item16_6.jpg",
-  "media/item16_7.jpg",
-  "media/item16_8.jpg",
-  "media/item16_9.jpg"
+"media/item16_1.jpg",
+"media/item16_2.jpg",
+"media/item16_3.jpg",
+"media/item16_4.jpg",
+"media/item16_5.jpg",
+"media/item16_6.jpg",
+"media/item16_7.jpg",
+"media/item16_8.jpg",
+"media/item16_9.jpg"
 ]
 },
 {
@@ -821,10 +821,10 @@ const DECK = [
 "main": {
 "f": "crops/i17_main.jpg",
 "b": [
-0.0137,
-0.0328,
-0.4146,
-0.4143
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -905,10 +905,10 @@ const DECK = [
 "main": {
 "f": "crops/i20_main.jpg",
 "b": [
-0.0164,
-0.0462,
-0.3996,
-0.3998
+0.0102,
+0.0231,
+0.3941,
+0.4192
 ]
 },
 "bullets": [
@@ -920,7 +920,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.0833,
-1.0
+1
 ],
 "title": "SIX NATIONS - IRELAND vs ENGLAND",
 "board": "SIX NATIONS - IRELAND vs ENGLAND",
@@ -974,9 +974,9 @@ const DECK = [
 "f": "crops/i21_main.jpg",
 "b": [
 0.0102,
-0.0243,
+0.0231,
 0.3941,
-0.418
+0.4192
 ]
 },
 "bullets": [
@@ -989,7 +989,7 @@ const DECK = [
 ],
 "kd": true,
 "band": [
-0.0,
+0,
 0.8661
 ],
 "title": "MAN UTD vs BRIGHTON VIP TICKETS",
@@ -1017,8 +1017,8 @@ const DECK = [
 "b": [
 0.0082,
 0.0146,
-0.4269,
-0.4265
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1030,7 +1030,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.0546,
-1.0
+1
 ],
 "title": "CASEYS FURNITURE & HOME STYLING",
 "board": "CASEYS FURNITURE & HOME STYLING",
@@ -1044,16 +1044,21 @@ const DECK = [
 "logos": [
 {
 "f": "logos/item23_restaurants.png",
-"b": [0.6, 0.77, 0.38, 0.2]
+"b": [
+0.6,
+0.77,
+0.38,
+0.2
+]
 }
 ],
 "main": {
 "f": "crops/i23_main.jpg",
 "b": [
-0.0143,
-0.0328,
-0.418,
-0.4083
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1064,19 +1069,19 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.7029
 ],
 "title": "TASTE OF CORK",
 "board": "TASTE OF CORK",
 "secs": 17.4,
 "photos": [
-  "media/item23_1.jpg",
-  "media/item23_2.jpg",
-  "media/item23_3.jpg",
-  "media/item23_4.jpg",
-  "media/item23_5.jpg",
-  "media/item23_6.jpg"
+"media/item23_1.jpg",
+"media/item23_2.jpg",
+"media/item23_3.jpg",
+"media/item23_4.jpg",
+"media/item23_5.jpg",
+"media/item23_6.jpg"
 ]
 },
 {
@@ -1098,10 +1103,10 @@ const DECK = [
 "main": {
 "f": "crops/i24_main.jpg",
 "b": [
-0.0246,
-0.0437,
-0.388,
-0.3876
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1113,7 +1118,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.2992,
-1.0
+1
 ],
 "title": "CASHEL PALACE 5 STAR HOTEL",
 "board": "CASHEL PALACE 5 STAR HOTEL",
@@ -1160,9 +1165,9 @@ const DECK = [
 "f": "crops/i25_main.jpg",
 "b": [
 0.0082,
-0.0231,
-0.4214,
-0.4192
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1173,20 +1178,20 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.7029
 ],
 "title": "STRUT YOUR STUFF!",
 "board": "STRUT YOUR STUFF!",
 "photos": [
-  "media/item25_1.jpg",
-  "media/item25_2.jpg",
-  "media/item25_3.jpg",
-  "media/item25_4.jpg",
-  "media/item25_5.jpg",
-  "media/item25_6.jpg",
-  "media/item25_7.jpg",
-  "media/item25_8.jpg"
+"media/item25_1.jpg",
+"media/item25_2.jpg",
+"media/item25_3.jpg",
+"media/item25_4.jpg",
+"media/item25_5.jpg",
+"media/item25_6.jpg",
+"media/item25_7.jpg",
+"media/item25_8.jpg"
 ],
 "secs": 19.4,
 "one": [
@@ -1248,10 +1253,10 @@ const DECK = [
 "main": {
 "f": "crops/i26_main.jpg",
 "b": [
-0.0123,
-0.0207,
-0.4167,
-0.3961
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1263,20 +1268,20 @@ const DECK = [
 "kd": true,
 "band": [
 0.3067,
-1.0
+1
 ],
 "title": "VICTORIAN QUARTER SELECTION",
 "board": "VICTORIAN QUARTER SELECTION",
 "secs": 19.4,
 "photos": [
-  "media/item26_1.jpg",
-  "media/item26_2.jpg",
-  "media/item26_3.jpg",
-  "media/item26_4.jpg",
-  "media/item26_5.jpg",
-  "media/item26_6.jpg",
-  "media/item26_7.jpg",
-  "media/item26_8.jpg"
+"media/item26_1.jpg",
+"media/item26_2.jpg",
+"media/item26_3.jpg",
+"media/item26_4.jpg",
+"media/item26_5.jpg",
+"media/item26_6.jpg",
+"media/item26_7.jpg",
+"media/item26_8.jpg"
 ]
 },
 {
@@ -1298,10 +1303,10 @@ const DECK = [
 "main": {
 "f": "crops/i27_main.jpg",
 "b": [
-0.015,
-0.0279,
-0.4146,
-0.4143
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1314,7 +1319,7 @@ const DECK = [
 ],
 "kd": true,
 "band": [
-0.0,
+0,
 0.7473
 ],
 "title": "NYX HOTEL LONDON",
@@ -1339,10 +1344,10 @@ const DECK = [
 "main": {
 "f": "crops/i28_main.jpg",
 "b": [
-0.0205,
-0.0486,
-0.3852,
-0.3852
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1354,7 +1359,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.2261,
-1.0
+1
 ],
 "title": "ALL IRELAND FINAL 2027 TICKETS",
 "board": "ALL IRELAND FINAL 2027 TICKETS",
@@ -1412,7 +1417,7 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.7029
 ],
 "title": "DELUXE CHRISTMAS WINES",
@@ -1438,10 +1443,10 @@ const DECK = [
 "main": {
 "f": "crops/i30_main.jpg",
 "b": [
-0.0109,
-0.0231,
-0.4187,
-0.4168
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1453,7 +1458,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.2985,
-1.0
+1
 ],
 "title": "KEITH O'BRIEN PAINTING",
 "board": "KEITH O'BRIEN PAINTING"
@@ -1461,16 +1466,16 @@ const DECK = [
 {
 "n": 31,
 "slide": 44,
-"video": "Oasis",
+"video": "Oasis_wide",
 "pieces": [],
 "logos": [],
 "main": {
 "f": "crops/i31_main.jpg",
 "b": [
-0.0198,
+0.0082,
 0.0146,
-0.3811,
-0.4557
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1481,7 +1486,7 @@ const DECK = [
 "notes": [],
 "kd": false,
 "band": [
-0.0,
+0,
 0.903
 ],
 "title": "OASIS LIVE 2027 IN SLANE TICKETS",
@@ -1510,10 +1515,10 @@ const DECK = [
 "main": {
 "f": "crops/i32_main.jpg",
 "b": [
-0.0123,
-0.0255,
-0.4173,
-0.4107
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1525,20 +1530,20 @@ const DECK = [
 "kd": true,
 "band": [
 0.2131,
-1.0
+1
 ],
 "title": "HAYFIELD MANOR 5 STAR HOTEL",
 "board": "HAYFIELD MANOR 5 STAR HOTEL",
 "secs": 19.4,
 "photos": [
-  "media/item32_1.jpg",
-  "media/item32_2.jpg",
-  "media/item32_3.jpg",
-  "media/item32_4.jpg",
-  "media/item32_5.jpg",
-  "media/item32_6.jpg",
-  "media/item32_7.jpg",
-  "media/item32_8.jpg"
+"media/item32_1.jpg",
+"media/item32_2.jpg",
+"media/item32_3.jpg",
+"media/item32_4.jpg",
+"media/item32_5.jpg",
+"media/item32_6.jpg",
+"media/item32_7.jpg",
+"media/item32_8.jpg"
 ]
 },
 {
@@ -1560,10 +1565,10 @@ const DECK = [
 "main": {
 "f": "crops/i33_main.jpg",
 "b": [
-0.0137,
-0.0292,
-0.416,
-0.4131
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1574,7 +1579,7 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.5724
 ],
 "title": "GENTLEMAN'S SUIT",
@@ -1608,10 +1613,10 @@ const DECK = [
 "main": {
 "f": "crops/i34_main.jpg",
 "b": [
-0.013,
-0.0243,
-0.4167,
-0.418
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1623,7 +1628,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.1503,
-1.0
+1
 ],
 "title": "GENTLEMEN - SHOP AND STAY IN STYLE",
 "board": "GENTLEMEN - SHOP AND STAY IN STYLE"
@@ -1647,10 +1652,10 @@ const DECK = [
 "main": {
 "f": "crops/i35_main.jpg",
 "b": [
-0.0089,
-0.0243,
-0.4208,
-0.407
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1661,7 +1666,7 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.7029
 ],
 "title": "CHRISTMAS DRINKS CASE",
@@ -1702,7 +1707,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.2985,
-1.0
+1
 ],
 "title": "ROBERT JACKSON PAINTING",
 "board": "ROBERT JACKSON PAINTING"
@@ -1737,8 +1742,8 @@ const DECK = [
 "b": [
 0.0082,
 0.0146,
-0.4269,
-0.4265
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1749,7 +1754,7 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.8101
 ],
 "title": "LADIES - SHOP AND DINE IN STYLE",
@@ -1826,7 +1831,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.1803,
-1.0
+1
 ],
 "title": "STOCK UP YOUR DRINKS CABINET",
 "board": "STOCK UP YOUR DRINKS CABINET"
@@ -1879,9 +1884,9 @@ const DECK = [
 "f": "crops/i39_main.jpg",
 "b": [
 0.0102,
-0.0207,
-0.3934,
-0.384
+0.0231,
+0.3941,
+0.4192
 ]
 },
 "bullets": [
@@ -1894,21 +1899,21 @@ const DECK = [
 ],
 "kd": true,
 "band": [
-0.0,
+0,
 0.9447
 ],
 "title": "TOTTENHAM vs MAN UTD VIP TICKETS",
 "board": "TOTTENHAM vs MAN UTD VIP TICKETS",
 "secs": 19.4,
 "photos": [
-  "media/item39_1.jpg",
-  "media/item39_2.jpg",
-  "media/item39_3.jpg",
-  "media/item39_4.jpg",
-  "media/item39_5.jpg",
-  "media/item39_6.jpg",
-  "media/item39_7.jpg",
-  "media/item39_8.jpg"
+"media/item39_1.jpg",
+"media/item39_2.jpg",
+"media/item39_3.jpg",
+"media/item39_4.jpg",
+"media/item39_5.jpg",
+"media/item39_6.jpg",
+"media/item39_7.jpg",
+"media/item39_8.jpg"
 ]
 },
 {
@@ -1930,10 +1935,10 @@ const DECK = [
 "main": {
 "f": "crops/i40_main.jpg",
 "b": [
-0.0164,
-0.0267,
-0.4303,
-0.4301
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1945,7 +1950,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.3074,
-1.0
+1
 ],
 "title": "MUNSTER SIGNED JERSEY & BALL",
 "board": "MUNSTER SIGNED JERSEY & BALL",
@@ -1974,7 +1979,7 @@ const DECK = [
 "notes": [],
 "kd": false,
 "band": [
-0.0,
+0,
 0.8443
 ],
 "title": "MANCHESTER UTD LEGENDS JERSEY",
@@ -2009,10 +2014,10 @@ const DECK = [
 "main": {
 "f": "crops/i42_main.jpg",
 "b": [
-0.0198,
-0.0219,
-0.4351,
-0.435
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -2024,7 +2029,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.194,
-1.0
+1
 ],
 "title": "BON SECOURS HEALTH SCREENING",
 "board": "BON SECOURS HEALTH SCREENING",
@@ -2049,10 +2054,10 @@ const DECK = [
 "main": {
 "f": "crops/i43_main.jpg",
 "b": [
-0.0184,
-0.0328,
-0.4139,
-0.4143
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -2063,7 +2068,7 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.8415
 ],
 "title": "ROBOT WINDOW CLEANING SYSTEM",
@@ -2089,10 +2094,10 @@ const DECK = [
 "main": {
 "f": "crops/i44_main.jpg",
 "b": [
-0.0109,
-0.0255,
-0.4187,
-0.4107
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -2104,7 +2109,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.1598,
-1.0
+1
 ],
 "title": "GARTH BROOKS & MONTENOTTE STAY",
 "board": "GARTH BROOKS & MONTENOTTE STAY",
@@ -2143,7 +2148,7 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.8388
 ],
 "title": "WHITE GOLD & DIAMOND PENDANT",
@@ -2168,10 +2173,10 @@ const DECK = [
 "main": {
 "f": "crops/i46_main.jpg",
 "b": [
-0.0116,
-0.0207,
-0.418,
-0.4216
+0.0082,
+0.0146,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -2183,7 +2188,7 @@ const DECK = [
 "kd": true,
 "band": [
 0.2186,
-1.0
+1
 ],
 "title": "BJÖRN BORG TENNIS SHIRT",
 "board": "BJÖRN BORG TENNIS SHIRT"
@@ -2209,8 +2214,8 @@ const DECK = [
 "b": [
 0.0082,
 0.0146,
-0.4214,
-0.4265
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -2221,11 +2226,11 @@ const DECK = [
 "notes": [],
 "kd": true,
 "band": [
-0.0,
+0,
 0.8545
 ],
 "title": "ROSLEAGUE MANOR HOUSE HOTEL",
 "board": "ROSLEAGUE MANOR HOUSE HOTEL"
 }
 ];
-const BOARD_LABELS = [[1, "ITEM 01 - WIMBLEDON 2027 VIP CENTRE COURT"], [2, "ITEM 02 - HOUSTON ASTROS FIRST PITCH"], [3, "ITEM 03 - MADRID 2027 FORMULA 1"], [4, "ITEM 04 - JUNIOR RYDER CUP PACKAGE"], [5, "ITEM 05 - REAL MADRID vs ATLÉTICO MADRID VIP TICKETS"], [6, "ITEM 06 - GOODWOOD FESTIVAL OF SPEED"], [7, "ITEM 07 - WINE LOVERS BARCELONA TRIP"], [8, "ITEM 08 - LIVERPOOL vs HULL VIP TICKETS"], [9, "ITEM 09 - NIGHT AT THE 3ARENA"], [10, "ITEM 10 - CORK HARBOUR FLIGHT EXPERIENCE"], [11, "ITEM 11 - EU COMMISSIONER DINNER"], [12, "ITEM 12 - MONACO 2027 FORMULA 1"], [13, "ITEM 13 - CAOIMHÍN KELLEHER MATCH PLUS MEET & GREET"], [14, "ITEM 14 - ROBBIE WILLIAMS at THOMOND PARK"], [15, "ITEM 15 - LISMORE CASTLE DINNER & OPERA"], [16, "ITEM 16 - BALLYMALOE COOKING EXPERIENCE"], [17, "ITEM 17 - GRAHAM NORTON - 28 JAN 2027"], [18, "ITEM 18 - GRAHAM NORTON - 4 FEB 2027"], [19, "ITEM 19 - GRAHAM NORTON - 11 FEB 2027"], [20, "ITEM 20 - SIX NATIONS - IRELAND vs ENGLAND"], [21, "ITEM 21 - MAN UTD vs BRIGHTON VIP TICKETS"], [22, "ITEM 22 - CASEYS FURNITURE & HOME STYLING"], [23, "ITEM 23 - TASTE OF CORK"], [24, "ITEM 24 - CASHEL PALACE 5 STAR HOTEL"], [25, "ITEM 25 - STRUT YOUR STUFF!"], [26, "ITEM 26 - VICTORIAN QUARTER SELECTION"], [27, "ITEM 27 - NYX HOTEL LONDON"], [28, "ITEM 28 - ALL IRELAND FINAL 2027 TICKETS"], [29, "ITEM 29 - DELUXE CHRISTMAS WINES"], [30, "ITEM 30 - KEITH O'BRIEN PAINTING"], [31, "ITEM 31 - OASIS LIVE 2027 IN SLANE TICKETS"], [32, "ITEM 32 - HAYFIELD MANOR 5 STAR HOTEL"], [33, "ITEM 33 - GENTLEMAN'S SUIT"], [34, "ITEM 34 - GENTLEMEN - SHOP AND STAY IN STYLE"], [35, "ITEM 35 - CHRISTMAS DRINKS CASE"], [36, "ITEM 36 - ROBERT JACKSON PAINTING"], [37, "ITEM 37 - LADIES - SHOP AND DINE IN STYLE"], [38, "ITEM 38 - STOCK UP YOUR DRINKS CABINET"], [39, "ITEM 39 - TOTTENHAM vs MAN UTD VIP TICKETS"], [40, "ITEM 40 - MUNSTER SIGNED JERSEY & BALL"], [41, "ITEM 41 - MANCHESTER UTD LEGENDS JERSEY"], [42, "ITEM 42 - BON SECOURS HEALTH SCREENING"], [43, "ITEM 43 - ROBOT WINDOW CLEANING SYSTEM"], [44, "ITEM 44 - GARTH BROOKS & MONTENOTTE STAY"], [45, "ITEM 45 - WHITE GOLD & DIAMOND PENDANT"], [46, "ITEM 46 - BJÖRN BORG TENNIS SHIRT"], [47, "ITEM 47 - ROSLEAGUE MANOR HOUSE HOTEL"]];
+const BOARD_LABELS = [[1,"ITEM 01 - WIMBLEDON 2027 VIP CENTRE COURT"],[2,"ITEM 02 - HOUSTON ASTROS FIRST PITCH"],[3,"ITEM 03 - MADRID 2027 FORMULA 1"],[4,"ITEM 04 - JUNIOR RYDER CUP PACKAGE"],[5,"ITEM 05 - REAL MADRID vs ATLÉTICO MADRID VIP TICKETS"],[6,"ITEM 06 - GOODWOOD FESTIVAL OF SPEED"],[7,"ITEM 07 - WINE LOVERS BARCELONA TRIP"],[8,"ITEM 08 - LIVERPOOL vs HULL VIP TICKETS"],[9,"ITEM 09 - NIGHT AT THE 3ARENA"],[10,"ITEM 10 - CORK HARBOUR FLIGHT EXPERIENCE"],[11,"ITEM 11 - EU COMMISSIONER DINNER"],[12,"ITEM 12 - MONACO 2027 FORMULA 1"],[13,"ITEM 13 - CAOIMHÍN KELLEHER MATCH PLUS MEET & GREET"],[14,"ITEM 14 - ROBBIE WILLIAMS at THOMOND PARK"],[15,"ITEM 15 - LISMORE CASTLE DINNER & OPERA"],[16,"ITEM 16 - BALLYMALOE COOKING EXPERIENCE"],[17,"ITEM 17 - GRAHAM NORTON - 28 JAN 2027"],[18,"ITEM 18 - GRAHAM NORTON - 4 FEB 2027"],[19,"ITEM 19 - GRAHAM NORTON - 11 FEB 2027"],[20,"ITEM 20 - SIX NATIONS - IRELAND vs ENGLAND"],[21,"ITEM 21 - MAN UTD vs BRIGHTON VIP TICKETS"],[22,"ITEM 22 - CASEYS FURNITURE & HOME STYLING"],[23,"ITEM 23 - TASTE OF CORK"],[24,"ITEM 24 - CASHEL PALACE 5 STAR HOTEL"],[25,"ITEM 25 - STRUT YOUR STUFF!"],[26,"ITEM 26 - VICTORIAN QUARTER SELECTION"],[27,"ITEM 27 - NYX HOTEL LONDON"],[28,"ITEM 28 - ALL IRELAND FINAL 2027 TICKETS"],[29,"ITEM 29 - DELUXE CHRISTMAS WINES"],[30,"ITEM 30 - KEITH O'BRIEN PAINTING"],[31,"ITEM 31 - OASIS LIVE 2027 IN SLANE TICKETS"],[32,"ITEM 32 - HAYFIELD MANOR 5 STAR HOTEL"],[33,"ITEM 33 - GENTLEMAN'S SUIT"],[34,"ITEM 34 - GENTLEMEN - SHOP AND STAY IN STYLE"],[35,"ITEM 35 - CHRISTMAS DRINKS CASE"],[36,"ITEM 36 - ROBERT JACKSON PAINTING"],[37,"ITEM 37 - LADIES - SHOP AND DINE IN STYLE"],[38,"ITEM 38 - STOCK UP YOUR DRINKS CABINET"],[39,"ITEM 39 - TOTTENHAM vs MAN UTD VIP TICKETS"],[40,"ITEM 40 - MUNSTER SIGNED JERSEY & BALL"],[41,"ITEM 41 - MANCHESTER UTD LEGENDS JERSEY"],[42,"ITEM 42 - BON SECOURS HEALTH SCREENING"],[43,"ITEM 43 - ROBOT WINDOW CLEANING SYSTEM"],[44,"ITEM 44 - GARTH BROOKS & MONTENOTTE STAY"],[45,"ITEM 45 - WHITE GOLD & DIAMOND PENDANT"],[46,"ITEM 46 - BJÖRN BORG TENNIS SHIRT"],[47,"ITEM 47 - ROSLEAGUE MANOR HOUSE HOTEL"]];
