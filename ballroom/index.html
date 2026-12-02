@@ -102,12 +102,25 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 @keyframes alarm{0%,100%{box-shadow:0 0 0 3px #ffb4b4 inset,0 0 0 rgba(255,30,30,0);filter:brightness(1)}50%{box-shadow:0 0 0 3px #fff inset,0 0 46px rgba(255,40,40,.95);filter:brightness(1.3)}}
 .board.closing .hd::before,.board.closing .hd::after{display:none}
 .board.closing .hd span{font-family:Calibri,Carlito,sans-serif;font-weight:700;font-size:52px;color:#fff;letter-spacing:.02em}
-.board .pg{position:absolute;left:42px;top:30px;padding:4px 20px;border-radius:7px;background:rgba(0,0,0,.85);border:1px solid #f6d58b;
-  color:#f6d58b;font-size:21px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 6px rgba(246,213,139,.6);z-index:3;white-space:nowrap}
+.board .pg{position:absolute;left:42px;top:27px;padding:2px 18px;line-height:1.3;border-radius:7px;background:rgba(0,0,0,.85);border:1px solid #f6d58b;
+  color:#f6d58b;font-size:19px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 6px rgba(246,213,139,.6);z-index:3;white-space:nowrap}
 .board .cols,.board .pg{transition:opacity .4s ease}
 .board .cols{position:absolute;left:42px;right:42px;top:130px;bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .board .col{display:grid;grid-template-rows:repeat(8,1fr);background:#000}
-.board .row{display:grid;grid-template-columns:1fr 150px;border-bottom:1px solid #b99a4c}
+.board .row{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 150px;border-bottom:1px solid #b99a4c}
+.board .row>div:first-child{gap:12px}
+.board .row .lt{flex:1;min-width:0}
+.new-tag{display:none;flex:none;padding:.12em .55em;border:1px solid #f6d58b;border-radius:2px;color:#f6d58b;font-weight:700;font-size:17px;letter-spacing:.14em;line-height:1.2}
+.board .row.has-new .new-tag{display:inline-block}
+.board .row.has-new::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#f6d58b}
+.board .row.sweeping::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(246,213,139,.38),transparent);animation:bid-sweep 2.5s ease-out var(--sd,0s) 12}
+@keyframes bid-sweep{0%{left:-45%}64%{left:110%}100%{left:110%}}
+/* Item slide: NEW BID tag on the bid box, and the same 30 second sweep */
+.bidbox .nb{position:absolute;right:14px;top:10px;padding:.12em .6em;background:#000;border:1px solid #f6d58b;border-radius:2px;color:#f6d58b;
+  font-family:Calibri,Carlito,sans-serif;font-weight:700;font-size:20px;letter-spacing:.14em;line-height:1.2;display:none}
+.item.has-new .bidbox .nb{display:block}
+.item.sweeping .bidbox .shine{animation:bid-sweep 2.5s ease-out var(--sd,0s) 12}
 .board .row:nth-child(8){border-bottom:0}
 .board .row>div{display:flex;align-items:center;padding:0 8px;color:#f8e3a0;font-size:31px;line-height:1.15}
 .board .row>div:last-child{border-left:1px solid #b99a4c;justify-content:center;font-weight:700;white-space:nowrap}
@@ -187,6 +200,7 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 .band.R .run{transform-origin:right}
 .scene.on .band .run{animation:run var(--hold,12s) linear .9s both}
 @keyframes run{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.board .row.sweeping::after,.item.sweeping .bidbox .shine{animation:none}}
 @media (prefers-reduced-motion:reduce){.bidbox.bump .amt,.bidbox.bump .shine{animation:none}}
 </style>
 </head>
@@ -248,9 +262,9 @@ function locate(rows){
     const cells=rows[r].map(norm), descCols=[];
     cells.forEach((v,i)=>{ if(v.endsWith('ITEM DESCRIPTION')) descCols.push(i); });
     if(!descCols.length) continue;
-    const d=descCols[0], end=descCols[1] ?? cells.length; let bid=-1, live=-1, sold=-1;
-    for(let i=d+1;i<end;i++){ if(cells[i]==='LEADING BID')bid=i; if(cells[i]==='LIVE STATUS')live=i; if(cells[i]==='SOLD STATUS')sold=i; }
-    if(bid>-1) return {h:r,d,bid,live,sold};
+    const d=descCols[0], end=descCols[1] ?? cells.length; let bid=-1, live=-1, sold=-1, nb=-1;
+    for(let i=d+1;i<end;i++){ if(cells[i]==='NEW BID')nb=i; if(cells[i]==='LEADING BID')bid=i; if(cells[i]==='LIVE STATUS')live=i; if(cells[i]==='SOLD STATUS')sold=i; }
+    if(bid>-1) return {h:r,d,bid,live,sold,nb};
   }
   return null;
 }
@@ -262,7 +276,7 @@ async function loadBids(){
     const desc = String(r[c.d] ?? '').replace(/ /g,' ').replace(/[‐-―−]/g,'-').trim();
     const m = desc.match(/^ITEM\s*0*(\d+)\s*-?\s*(.*)$/i); if(!m) return;
     // Exact matches: "NOT LIVE" and "NOT SOLD" contain the positive word.
-    setBid(+m[1], { amt:num(r[c.bid]), live:norm(r[c.live])==='LIVE', sold:norm(r[c.sold])==='SOLD', label:desc.replace(/\*+\s*SOLD\s*\*+/i,'').trim() });
+    setBid(+m[1], { amt:num(r[c.bid]), isNew: c.nb > -1 && String(r[c.nb] ?? '').trim() !== '', live:norm(r[c.live])==='LIVE', sold:norm(r[c.sold])==='SOLD', label:desc.replace(/\*+\s*SOLD\s*\*+/i,'').trim() });
     seen++;
   });
   if(!seen) throw new Error('DISPLAY returned no lots');
@@ -286,11 +300,18 @@ async function loadControl(){
   if(key !== lastSoldKey){ lastSoldKey = key; showSold(item, num(price)); }
 }
 
+/* NEW BID, as tv_leadingbids.html: the tag shows while the sheet's NEW BID column is filled (15 minutes after a bid).
+   A gold sweep runs for 30 seconds when a bid lands. The first read after loading only records the state,
+   so a reload never sweeps. */
+const SWEEP_MS = 30000;
 function setBid(n, b){
   const old = bids.get(n);
+  b.sweepAt = old ? old.sweepAt : 0;
+  if(old && !b.sold && ((b.isNew && !old.isNew) || b.amt > old.amt)) b.sweepAt = Date.now();
   bids.set(n, b);
   if(old && b.amt > old.amt && !b.sold) bump(n);
 }
+const sweeping = b => b && b.sweepAt && !b.sold && !b.live && Date.now() - b.sweepAt < SWEEP_MS;
 
 /* ---------- DEMO: sample bids so the page runs anywhere ---------- */
 function startDemo(){
@@ -299,7 +320,7 @@ function startDemo(){
   setInterval(()=>{
     const n = (Math.random()<.5 && cur && cur.lots && cur.lots.length) ? cur.lots[Math.floor(Math.random()*cur.lots.length)] : 1+Math.floor(Math.random()*47);
     const b = bids.get(n); if(!b || b.sold) return;
-    setBid(n, {...b, amt:(b.amt||400) + 50*(1+Math.floor(Math.random()*4))});
+    setBid(n, {...b, isNew:true, amt:(b.amt||400) + 50*(1+Math.floor(Math.random()*4))});
     lastOk = Date.now(); repaint();
   }, 6000);
 }
@@ -374,7 +395,7 @@ function buildItem(el, d){
   if(isGN){
     bid = `<div class="gn">${d.lots.map(([n,l])=>`<div class="r" data-n="${n}"><div class="c l">${esc(l)}</div><div class="c a"></div></div>`).join('')}</div><div class="gnlbl">Current Leading Bids</div>`;
   } else {
-    bid = `<div class="bidbox"><span class="amt"></span><i class="shine"></i></div><div class="stamp">SOLD</div><div class="bidlbl"></div>`;
+    bid = `<div class="bidbox"><span class="amt"></span><i class="shine"></i><span class="nb">NEW BID</span></div><div class="stamp">SOLD</div><div class="bidlbl"></div>`;
   }
   el.innerHTML = media + pieces + band + bullets + kd + logos + bid;
   el._d = d;
@@ -403,6 +424,10 @@ function paintItem(el){
   const b = bids.get(d.n), a = amountText(b), amt = el.querySelector('.bidbox .amt');
   amt.textContent = a.t; amt.className = 'amt ' + a.cls;
   el.classList.toggle('sold', !!(b && b.sold)); el.classList.toggle('live', !!(b && b.live && !b.sold));
+  el.classList.toggle('has-new', !!(b && b.isNew && !b.sold && !b.live));
+  const sw = sweeping(b);
+  if(sw && !el.classList.contains('sweeping')) el.style.setProperty('--sd', `-${((Date.now()-b.sweepAt)/1000).toFixed(2)}s`);
+  el.classList.toggle('sweeping', !!sw);
   el.querySelector('.bidlbl').textContent = b && b.sold ? 'Sold' : b && b.live ? 'Live Auction Now' : closed ? 'Winning Bid' : 'Current Leading Bid';
 }
 /* How long a lot stays on screen.
@@ -491,7 +516,9 @@ function boardRows(){
   return [...labels.keys()].sort((a,b)=>a-b).map(n=>{
     const b = bids.get(n); let cls='', v='';
     if(b){ if(b.sold){ cls='sold'; v = b.amt ? 'SOLD ' + eur(b.amt) : 'SOLD'; } else if(b.live){ cls='live'; v='*LIVE*'; } else if(b.amt>0) v = eur(b.amt); else { cls='nobid'; v='No bids'; } }
-    return {n, label:labels.get(n), v, cls};
+    if(b && b.isNew && !b.sold && !b.live) cls += ' has-new';
+    if(sweeping(b)) cls += ' sweeping';
+    return {n, label:labels.get(n), v, cls, sd: sweeping(b) ? ((Date.now()-b.sweepAt)/1000).toFixed(2) : ''};
   });
 }
 /* The board is built once. Bid updates change only the figures that moved, and a page turn fades only the table,
@@ -503,7 +530,7 @@ function buildBoard(el){
     <div class="cols"><div class="col"></div><div class="col"></div></div><div class="pg"></div>`;
   const cols = [...el.querySelectorAll('.col')], tbl = el.querySelector('.cols'), pg = el.querySelector('.pg'), ttl = el.querySelector('.ttl');
   let p = 0, shownPage = -1;
-  const rowHtml = r => `<div class="row ${r.cls}" data-n="${r.n}"><div>${esc(r.label)}</div><div>${esc(r.v)}</div></div>`;
+  const rowHtml = r => `<div class="row ${r.cls}" data-n="${r.n}"${r.sd ? ` style="--sd:-${r.sd}s"` : ''}><div><span class="lt">${esc(r.label)}</span><span class="new-tag">NEW BID</span></div><div>${esc(r.v)}</div></div>`;
   const paint = () => {
     el.classList.toggle('closing', closingSoon);
     const t = closed ? 'Winning Bids' : 'Current Leading Bids'; if(ttl.textContent !== t) ttl.textContent = t;
@@ -513,9 +540,10 @@ function buildBoard(el){
       pg.textContent = `Page ${p+1} of ${pages}`; shownPage = p; return;
     }
     parts.forEach((part,i)=>part.forEach((r,k)=>{
-      const row = cols[i].children[k], cell = row.lastElementChild, cls = 'row ' + r.cls;
-      if(row.className.trim() !== cls.trim()) row.className = cls;
-      if(row.firstElementChild.textContent !== r.label) row.firstElementChild.textContent = r.label;
+      const row = cols[i].children[k], cell = row.lastElementChild, lt = row.querySelector('.lt'), cls = ('row ' + r.cls).trim();
+      if(row.className.trim() !== cls){ const was = row.classList.contains('sweeping'); row.className = cls;
+        if(r.sd && !was) row.style.setProperty('--sd', `-${r.sd}s`); }
+      if(lt.textContent !== r.label) lt.textContent = r.label;
       if(cell.textContent !== r.v) cell.textContent = r.v;
     }));
   };
