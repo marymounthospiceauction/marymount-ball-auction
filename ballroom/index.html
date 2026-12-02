@@ -33,7 +33,7 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 .media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media img.ph{opacity:0;transition:opacity 1s ease}
 .media img.ph.on{opacity:1}
-.piece{position:absolute;object-fit:fill}
+.piece{position:absolute;object-fit:contain}
 
 /* Bid box, as the deck */
 .bidbox{position:absolute;left:1031px;top:63px;width:783px;height:237px;border:16px solid #000;
@@ -67,13 +67,15 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 /* Bullets */
 .bul{position:absolute;left:28px;top:684px;width:1346px;height:356px;overflow:hidden}
 .bul ul{list-style:none;margin:0;padding:0}
-.bul li{position:relative;padding-left:66px;margin:0 0 1.15em;font-weight:700;font-size:var(--bf,34px);line-height:1.2;color:#111;text-transform:uppercase;text-wrap:balance;letter-spacing:var(--ls,0);word-spacing:var(--ws,0)}
+.bul li{position:relative;padding-left:66px;margin:0 0 1.15em;font-weight:700;font-size:var(--bf,34px);line-height:1.2;color:#111;text-transform:uppercase;text-wrap:wrap;letter-spacing:var(--ls,0);word-spacing:var(--ws,0)}
 .bul li:last-child{margin-bottom:0}
 .bul li::before{content:"\2605";position:absolute;left:8px;top:-.06em;font-size:1.22em}
 .bul .note{font-style:italic;font-weight:400;font-size:calc(var(--bf,34px)*.74);text-transform:uppercase;margin:1em 0 0 66px;color:#222;letter-spacing:.01em}
 .donor{position:absolute;left:1428px;top:790px;width:452px;height:236px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 30px}
 .donor .dname{font-weight:700;font-style:italic;font-size:42px;line-height:1.15;color:#111;text-align:center;max-width:460px}
 .donor img{height:var(--lh,190px);width:auto;max-width:var(--lw,600px);object-fit:contain}
+/* Logos sit on the gold with no box; a soft light halo keeps pale lettering (Insight, Findlater) readable. */
+.donor img{filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,255,255,.55))}
 .kd{position:absolute;left:1428px;top:690px;width:452px;height:100px;display:flex;align-items:center;justify-content:center;
   font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:var(--kf,62px);color:#111;white-space:nowrap;overflow:hidden}
 
@@ -451,15 +453,15 @@ function bandHtml(d){
     : `<div class="band ${side}"><span class="no">ITEM ${pad(d.n)}</span><span class="tt">${esc(d.title)}</span><i class="run"></i></div>`;
 }
 function bulletsHtml(d){
-  return `<div class="bul"><ul>${d.bullets.map((b,i)=>`<li data-k="${d.n}:${i}" style="${TIGHT[d.n+':'+i]||''}">${esc(b)}</li>`).join('')}</ul>${d.notes.map(n=>`<div class="note">*${esc(n)}</div>`).join('')}</div>`;
+  return `<div class="bul"><ul>${d.bullets.map((b,i)=>`<li data-k="${d.n}:${i}" style="${TIGHT[d.n+':'+i]||''}">${esc(KEEP[d.n+':'+i] ? b.replace(/ (\S+)$/,'\u00a0$1') : b)}</li>`).join('')}</ul>${d.notes.map(n=>`<div class="note">*${esc(n)}</div>`).join('')}</div>`;
 }
 /* One title size and one bullet size for every slide.
    The bullet size is the largest at which: every slide fits with a blank line between bullets, and the bullets marked
    "one line" in deck.js (items 25 and 31) fit on a single line. Then, bullet by bullet: a bullet that only just spills
    onto a second line is pulled back onto one line by tightening its letter and word spacing a touch (never more than
-   is noticeable). A bullet that genuinely needs two lines keeps normal spacing, and text-wrap:pretty stops a single
-   word being left alone on the last line. */
-const TIGHT = {};
+   is noticeable). A bullet that genuinely needs two lines fills each line as far as it will go, the way the deck does.
+   If that leaves one word alone on its last line, the last two words are tied together so the line never holds one word. */
+const TIGHT = {}, KEEP = {};
 function calibrate(){
   const host = document.createElement('section');
   host.className = 'scene'; host.style.visibility = 'hidden';
@@ -483,13 +485,26 @@ function calibrate(){
     }
     li.style.removeProperty('--ls'); li.style.removeProperty('--ws');
   });
+  // Lone last word: tie it to the word before, unless that would push the slide past its space
+  const lastTop = (node, from, to) => { const r = document.createRange(); r.setStart(node, from); r.setEnd(node, to); return r.getBoundingClientRect().top; };
+  host.querySelectorAll('.bul li').forEach(li=>{
+    if(lines(li) < 2) return;
+    const t = li.firstChild, txt = t.data, sp = txt.lastIndexOf(' '), sp2 = txt.lastIndexOf(' ', sp-1);
+    if(sp < 0 || sp2 < 0) return;
+    if(Math.abs(lastTop(t, sp+1, txt.length) - lastTop(t, sp2+1, sp)) < 2) return;
+    const before = lines(li);
+    t.data = txt.slice(0, sp) + '\u00a0' + txt.slice(sp+1);
+    const u = li.closest('.bul');
+    if(lines(li) > before && u.scrollHeight > u.clientHeight+1){ t.data = txt; return; }
+    KEEP[li.dataset.k] = true;
+  });
   // "Kindly donated by" must fit its column in whatever script font the laptop loads
   const kd = document.createElement('div'); kd.className = 'kd'; kd.textContent = 'Kindly donated by'; host.appendChild(kd);
   let kf = 62; kd.style.fontSize = kf+'px';
   while(kf > 36 && kd.scrollWidth > kd.clientWidth - 8){ kf -= 1; kd.style.fontSize = kf+'px'; }
   root.setProperty('--kf', kf+'px');
   host.remove();
-  window.__sizes = {title:tf, bullets:bf, kindly:kf, tightened:Object.keys(TIGHT)};
+  window.__sizes = {title:tf, bullets:bf, kindly:kf, tightened:Object.keys(TIGHT), tied:Object.keys(KEEP)};
 }
 /* The leading bid counts up to its value as the bid box arrives, like a scoreboard */
 function countUp(el){

@@ -50,7 +50,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i2_l0.jpg",
+"f": "logos/crane.png",
 "b": [
 0.709,
 0.7995,
@@ -92,7 +92,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i3_l0.jpg",
+"f": "logos/insight.png",
 "b": [
 0.6865,
 0.7679,
@@ -132,7 +132,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i4_l0.jpg",
+"f": "logos/ey.png",
 "b": [
 0.7527,
 0.791,
@@ -180,7 +180,7 @@ const DECK = [
 "video": "05_RealAtleti",
 "pieces": [
 {
-"f": "crops/i5_p0.jpg",
+"f": "logos/realmadrid.png",
 "b": [
 0.4112,
 0.0122,
@@ -189,7 +189,7 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i5_p1.jpg",
+"f": "logos/atletico.png",
 "b": [
 0.4167,
 0.277,
@@ -209,7 +209,7 @@ const DECK = [
 ],
 "logos": [
 {
-"f": "crops/i5_l0.jpg",
+"f": "logos/crane.png",
 "b": [
 0.7316,
 0.7995,
@@ -251,7 +251,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i6_l0.jpg",
+"f": "logos/keanes.png",
 "b": [
 0.7138,
 0.7995,
@@ -293,7 +293,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i7_l0.jpg",
+"f": "logos/torres.png",
 "b": [
 0.7889,
 0.8044,
@@ -302,7 +302,7 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i7_l1.jpg",
+"f": "logos/findlater.png",
 "b": [
 0.666,
 0.7898,
@@ -341,7 +341,7 @@ const DECK = [
 "video": "08_Liverpool",
 "pieces": [
 {
-"f": "crops/i8_p1.jpg",
+"f": "logos/liverpool.png",
 "b": [
 0.4126,
 0.0158,
@@ -350,7 +350,7 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i8_p2.jpg",
+"f": "logos/hull.png",
 "b": [
 0.4153,
 0.2807,
@@ -370,7 +370,7 @@ const DECK = [
 ],
 "logos": [
 {
-"f": "crops/i8_l0.jpg",
+"f": "logos/crane.png",
 "b": [
 0.7008,
 0.8044,
@@ -453,7 +453,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i10_l0.jpg",
+"f": "logos/afta.png",
 "b": [
 0.6564,
 0.7861,
@@ -599,7 +599,7 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i13_p2.jpg",
+"f": "logos/brentford.png",
 "b": [
 0.4085,
 0.0705,
@@ -608,7 +608,7 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i13_p3.jpg",
+"f": "logos/manutd.png",
 "b": [
 0.4078,
 0.288,
@@ -797,7 +797,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i17_l0.jpg",
+"f": "logos/barryfitzwilliam.png",
 "b": [
 0.7097,
 0.8056,
@@ -852,7 +852,7 @@ const DECK = [
 "video": "20_IreEng",
 "pieces": [
 {
-"f": "crops/i20_p0.jpg",
+"f": "logos/irfu.png",
 "b": [
 0.416,
 0.0462,
@@ -861,7 +861,7 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i20_p1.jpg",
+"f": "logos/england.png",
 "b": [
 0.416,
 0.2831,
@@ -881,7 +881,7 @@ const DECK = [
 ],
 "logos": [
 {
-"f": "crops/i20_l0.jpg",
+"f": "logos/diageo.png",
 "b": [
 0.7165,
 0.8141,
@@ -920,7 +920,7 @@ const DECK = [
 "video": "21_Man_Utd",
 "pieces": [
 {
-"f": "crops/i21_p1.jpg",
+"f": "logos/manutd.png",
 "b": [
 0.4078,
 0.0705,
@@ -929,7 +929,7 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i21_p2.jpg",
+"f": "logos/brighton.png",
 "b": [
 0.4126,
 0.2953,
@@ -949,7 +949,7 @@ const DECK = [
 ],
 "logos": [
 {
-"f": "crops/i21_l0.jpg",
+"f": "logos/conchaytoro.png",
 "b": [
 0.6749,
 0.7898,
@@ -1334,7 +1334,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i28_l0.jpg",
+"f": "logos/corkgaa.png",
 "b": [
 0.7602,
 0.7752,
@@ -1833,7 +1833,7 @@ const DECK = [
 "video": null,
 "pieces": [
 {
-"f": "crops/i39_p0.jpg",
+"f": "logos/manutd.png",
 "b": [
 0.4092,
 0.288,
@@ -1842,7 +1842,7 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i39_p1.jpg",
+"f": "logos/tottenham.png",
 "b": [
 0.4283,
 0.0328,
