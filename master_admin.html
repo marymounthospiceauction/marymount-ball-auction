@@ -845,7 +845,9 @@
   let ADMIN_SECRET = "";
   const SCRIPT_URL   = "https://script.google.com/macros/s/AKfycby1YsQ-4o26Krk7zWMn7hVuQLnvAVhTTygVo6nbqIKnExx0yGvQqsiyE1lr8mbWC7rnKg/exec";
 
-  const DASH_MS      = 12000;                 // bids, items, controls
+  const DASH_MS      = 30000;                 // bids, items, controls. Slowed from 12 s on 2 Dec:
+                                              // under load one getDashboard took 20 to 26 s, so
+                                              // 12 s polls overlapped and added to the queue.
   const SIDE_MS      = 60000;                 // inbox + poller status, slower on purpose
   const RECENT_MS    = 15 * 60 * 1000;        // "recent bid" highlight window
   const QUIET_MS     = 15 * 60 * 1000;        // silence before the velocity alert fires
@@ -972,7 +974,13 @@
   /* ══════════════════════════════════════════════════════════
      DATA
      ══════════════════════════════════════════════════════════ */
+  // Never more than one getDashboard in flight. If the last one has not
+  // come back, this round is skipped rather than stacked behind it.
+  let dashInFlight = false;
+
   async function loadDashboard() {
+    if (dashInFlight) return;
+    dashInFlight = true;
     try {
       const r = await api({ action: "getDashboard", secret: ADMIN_SECRET });
       const d = r.data || {};
@@ -1025,6 +1033,8 @@
       const el = document.getElementById("syncLabel");
       el.textContent = "Sync failed (" + consecutiveFails + ")";
       el.classList.add("bad");
+    } finally {
+      dashInFlight = false;
     }
 
     renderHealth();
@@ -1112,7 +1122,7 @@
     if (consecutiveFails === 0) {
       checks.push({ level: "ok", label: "Dashboard connection", detail: "This panel is reaching the server normally." });
     } else if (consecutiveFails < 3) {
-      checks.push({ level: "warn", label: "Dashboard connection", detail: consecutiveFails + " failed refresh(es). Usually a brief wifi drop. It retries every 12 seconds." });
+      checks.push({ level: "warn", label: "Dashboard connection", detail: consecutiveFails + " failed refresh(es). Usually a brief wifi drop. It retries every 30 seconds." });
     } else {
       checks.push({ level: "fail", label: "Dashboard connection", detail: "The panel has failed " + consecutiveFails + " refreshes in a row. Check the venue wifi, then reload this page. Bidding itself may still be fine." });
     }
