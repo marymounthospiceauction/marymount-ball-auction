@@ -576,10 +576,14 @@ Marymount Ball Committee</div>
     const BID_UNCONFIRMED_NO_WHATSAPP_MESSAGE = "We didn't get a reply, but your bid may already be in. Please don't bid again yet. Check the leading bids in 2 minutes. If your bid isn't showing, try again or ask at the auction desk.";
     const CONNECTION_MESSAGE = "We could not connect. Please check your signal and refresh the page.";
 
-    // Longer than the server's 20 second wait for the bid lock plus its own work.
-    const REQUEST_TIMEOUT_MS = 45000;
+    // How long the page waits for the server. Raised from 45 to 90 seconds on
+    // 2 Dec: under a burst test, saved bids took up to 43 seconds to reply,
+    // and anything past the limit showed as unconfirmed although it was saved.
+    const REQUEST_TIMEOUT_MS = 90000;
     // After this long, the Submit button tells the guest to keep waiting.
     const SLOW_SUBMIT_MS = 6000;
+    // After this long, it tells them the system is busy and the bid is queued.
+    const BUSY_SUBMIT_MS = 30000;
     const DEFAULT_SUCCESS_MESSAGE = `Thank you for your bid.
 
 If you entered your correct phone number, you will shortly receive a WhatsApp message with confirmation of your bid.
@@ -1074,6 +1078,9 @@ Marymount Ball Committee`;
       const slowTimer = setTimeout(() => {
         submitBtnEl.textContent = "Still sending, please keep this page open...";
       }, SLOW_SUBMIT_MS);
+      const busyTimer = setTimeout(() => {
+        submitBtnEl.textContent = "Busy right now. Your bid is in the queue. Please keep this page open...";
+      }, BUSY_SUBMIT_MS);
 
       try {
         const cleanBidAmount = getCleanBidAmount();
@@ -1128,6 +1135,7 @@ Marymount Ball Committee`;
         }
       } finally {
         clearTimeout(slowTimer);
+        clearTimeout(busyTimer);
         submitBtnEl.disabled = false;
         submitBtnEl.textContent = "Submit Bid";
       }
