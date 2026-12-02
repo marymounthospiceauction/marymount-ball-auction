@@ -1635,7 +1635,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i35_l0.jpg",
+"f": "logos/conways.png",
 "b": [
 0.6762,
 0.7886,
@@ -1866,7 +1866,7 @@ const DECK = [
 ],
 "logos": [
 {
-"f": "crops/i39_l0.jpg",
+"f": "logos/crane.png",
 "b": [
 0.709,
 0.7995,
@@ -2037,7 +2037,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i43_l0.jpg",
+"f": "logos/osullivan.png",
 "b": [
 0.7063,
 0.8092,
