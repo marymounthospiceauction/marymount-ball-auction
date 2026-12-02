@@ -268,15 +268,30 @@
       color: #c39243;
     }
 
-    /* Refresh and Change Item side by side, so the card is no taller
-       and Submit still fits on one phone screen. */
-    .item-card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+    /* Refresh sits in the title row, so it adds no height and Submit
+       still fits on one phone screen. */
+    .title-row {
+      position: relative;
     }
 
-    .change-item-btn:disabled {
+    .refresh-btn {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 4px 8px;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      text-transform: uppercase;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .refresh-btn:disabled {
       opacity: 0.6;
       cursor: wait;
     }
@@ -427,7 +442,10 @@
 
     <div class="card">
       <div id="formScreen">
-        <h1 class="title">Place Your Bid</h1>
+        <div class="title-row">
+          <h1 class="title">Place Your Bid</h1>
+          <button type="button" id="refreshBidsBtn" class="refresh-btn" aria-label="Refresh leading bids">&#8635; Refresh</button>
+        </div>
 
         <input type="hidden" id="itemNumber">
         <input type="hidden" id="token">
@@ -454,10 +472,7 @@
                   <div id="itemCardBid" class="item-card-column-value item-card-bid"></div>
                 </div>
               </div>
-              <div class="item-card-actions">
-                <button type="button" id="refreshBidsBtn" class="change-item-btn">Refresh Bid</button>
-                <button type="button" id="changeItemBtn" class="change-item-btn">Change Item</button>
-              </div>
+              <button type="button" id="changeItemBtn" class="change-item-btn">Change Item</button>
             </div>
           </div>
           
@@ -1183,6 +1198,7 @@ Marymount Ball Committee`;
      * token lookup reads all of ALL_BIDS. The token stays in its hidden
      * field for the bid itself.
      */
+    const REFRESH_LABEL = "\u21bb Refresh";
     let refreshing = false;
     async function refreshBids() {
       if (refreshing) return;
@@ -1191,7 +1207,7 @@ Marymount Ball Committee`;
       const keepNumber = itemNumberEl.value;
       refreshBidsBtnEl.disabled = true;
       refreshBidsBtnEl.textContent = "Refreshing...";
-      let label = "Refresh Bid";
+      let label = REFRESH_LABEL;
 
       try {
         const result = await apiRequest({ action: "getFormData", token: "" });
@@ -1228,6 +1244,8 @@ Marymount Ball Committee`;
           delete itemEl.dataset.winnerCount;
           if (keepNumber) {
             showError(itemErrorEl, "This item is no longer taking bids here. Please choose another item.");
+          } else {
+            label = "Updated";
           }
         }
       } catch (error) {
@@ -1240,8 +1258,8 @@ Marymount Ball Committee`;
         refreshing = false;
         refreshBidsBtnEl.disabled = false;
         refreshBidsBtnEl.textContent = label;
-        if (label !== "Refresh Bid") {
-          setTimeout(function () { refreshBidsBtnEl.textContent = "Refresh Bid"; }, 2500);
+        if (label !== REFRESH_LABEL) {
+          setTimeout(function () { refreshBidsBtnEl.textContent = REFRESH_LABEL; }, 2500);
         }
       }
     }
