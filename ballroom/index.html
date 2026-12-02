@@ -91,12 +91,17 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 .board .hd{position:absolute;left:0;right:0;top:0;height:130px;display:flex;align-items:center;justify-content:center;gap:40px}
 .board .hd::before,.board .hd::after{content:"";height:5px;background:#111;flex:1;max-width:520px;margin:0 24px}
 .board .hd span{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:100px;color:#111;white-space:nowrap}
-.board.closing .hd{left:44px;right:44px;top:18px;height:122px;background:linear-gradient(180deg,#e2141b,#a8070c);border-radius:10px;box-shadow:0 0 0 3px #ffb4b4 inset}
+.board .hd .warn{display:none}
+.board.closing .hd .ttl{display:none}
+.board.closing .hd .warn{display:block}
+.board.closing .hd{left:44px;right:44px;top:14px;height:104px;background:linear-gradient(180deg,#e2141b,#a8070c);border-radius:10px;box-shadow:0 0 0 3px #ffb4b4 inset}
+.board.on.closing .hd{animation:inFade .6s ease both,alarm 1.2s ease-in-out .6s infinite}
+@keyframes alarm{0%,100%{box-shadow:0 0 0 3px #ffb4b4 inset,0 0 0 rgba(255,30,30,0);filter:brightness(1)}50%{box-shadow:0 0 0 3px #fff inset,0 0 46px rgba(255,40,40,.95);filter:brightness(1.3)}}
 .board.closing .hd::before,.board.closing .hd::after{display:none}
-.board.closing .hd span{font-family:Calibri,Carlito,sans-serif;font-size:66px;color:#fff;letter-spacing:.02em}
-.board .pg{position:absolute;right:56px;top:104px;font-size:24px;font-weight:700;color:#111;letter-spacing:.04em}
+.board.closing .hd span{font-family:Calibri,Carlito,sans-serif;font-weight:700;font-size:58px;color:#fff;letter-spacing:.02em}
+.board .pg{position:absolute;left:0;right:0;text-align:center;bottom:12px;font-size:22px;font-weight:700;color:#111;letter-spacing:.04em}
 .board .cols,.board .pg{transition:opacity .4s ease}
-.board .cols{position:absolute;left:42px;right:42px;top:130px;bottom:48px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.board .cols{position:absolute;left:42px;right:42px;top:130px;bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .board .col{display:grid;grid-template-rows:repeat(8,1fr);background:#000}
 .board .row{display:grid;grid-template-columns:1fr 150px;border-bottom:1px solid #b99a4c}
 .board .row:last-child{border-bottom:0}
@@ -108,11 +113,9 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 .board .row.live>div:last-child{color:#ff5b5b;animation:pulse 1.6s ease-in-out infinite}
 
 /* Banners and overlays */
-#closing{position:absolute;left:50%;top:-140px;transform:translateX(-50%);z-index:15;width:1840px;height:116px;background:linear-gradient(180deg,#e2141b,#a8070c);border-radius:10px;
-  color:#fff;font-weight:700;font-size:62px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:top .6s ease}
-#closing.on{top:14px}
 #closed{position:absolute;left:0;right:0;bottom:0;z-index:15;height:84px;background:#000;color:#f8e3a0;font-weight:700;font-size:46px;display:none;align-items:center;justify-content:center;letter-spacing:.04em;border-top:4px solid #e6c77a}
 #closed.on{display:flex}
+.stage.onboard #closed{display:none}
 /* Sold overlay: copied from tv_leadingbids.html, sized for the 1920 x 1080 stage */
 #sold{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
   background:radial-gradient(ellipse at center,rgba(10,6,1,.6),rgba(0,0,0,.85));pointer-events:none}
@@ -185,7 +188,6 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
   <div id="twinkle"></div>
   <div id="layers"></div>
   <div id="boot"></div>
-  <div id="closing">&#128680; AUCTION CLOSING SOON! GET YOUR FINAL BIDS IN! &#128680;</div>
   <div id="closed">THE SILENT AUCTION IS NOW CLOSED. THANK YOU FOR YOUR SUPPORT</div>
   <div id="sold" role="status"><div class="card"><div class="s1">Sold!</div><div class="s2" id="soldName"></div><div class="s3" id="soldPrice"></div></div></div>
   <canvas id="cf" width="1920" height="1080"></canvas>
@@ -203,7 +205,7 @@ const CFG = {
   CTRL_GID: '752655290',
   ITEM_MS: 15000, ITEM_MAX_MS: 20000, CLOSING_ITEM_MS: 10000, STATIC_MS: 10000, BOARD_PAGE_MS: 10000, PER_PAGE: 16,
   BIDS_MS: 5000, CTRL_MS: 2000, SOLD_MS: 7000,
-  CLOSING_ON_MS: 10000, CLOSING_OFF_MS: 30000
+  
 };
 
 const $ = id => document.getElementById(id);
@@ -318,6 +320,7 @@ function show(s){
   else if(s.t==='item'){ const d = byN.get(s.n); ms = holdFor(d); el.style.setProperty('--hold', (ms/1000 + 1) + 's'); lots = buildItem(el, d); }
   else { ms = buildBoard(el); }
   cur = {...s, el, lots};
+  stage.classList.toggle('onboard', s.t==='board');
   layers.appendChild(el);
   const ready = Promise.race([
     Promise.all([...el.querySelectorAll('img')].map(i=>i.decode ? i.decode().catch(()=>{}) : null)),
@@ -454,26 +457,44 @@ function boardRows(){
   const labels = new Map(BOARD_LABELS);
   bids.forEach((b,n)=>{ if(!labels.has(n) && b.label) labels.set(n, b.label); });
   return [...labels.keys()].sort((a,b)=>a-b).map(n=>{
-    const b = bids.get(n); let cls='', a='';
-    if(b){ if(b.sold){ cls='sold'; a = b.amt ? 'SOLD ' + eur(b.amt) : 'SOLD'; } else if(b.live){ cls='live'; a='LIVE'; } else if(b.amt>0) a = eur(b.amt); else { cls='nobid'; a='No bids'; } }
-    return `<div class="row ${cls}"><div>${esc(labels.get(n))}</div><div>${esc(a)}</div></div>`;
+    const b = bids.get(n); let cls='', v='';
+    if(b){ if(b.sold){ cls='sold'; v = b.amt ? 'SOLD ' + eur(b.amt) : 'SOLD'; } else if(b.live){ cls='live'; v='LIVE'; } else if(b.amt>0) v = eur(b.amt); else { cls='nobid'; v='No bids'; } }
+    return {n, label:labels.get(n), v, cls};
   });
 }
+/* The board is built once. Bid updates change only the figures that moved, and a page turn fades only the table,
+   so the heading, the background and the gold frame never redraw or flash. */
 function buildBoard(el){
-  el.className = 'scene board' + (closingSoon ? ' closing' : '');
-  const pages = Math.max(1, Math.ceil(boardRows().length / CFG.PER_PAGE));
-  let p = 0;
+  el.className = 'scene board';
+  const pages = Math.max(1, Math.ceil(boardRows().length / CFG.PER_PAGE)), half = Math.ceil(CFG.PER_PAGE/2);
+  el.innerHTML = `<div class="hd"><span class="ttl"></span><span class="warn">&#128680; AUCTION CLOSING SOON! GET YOUR FINAL BIDS IN! &#128680;</span></div>
+    <div class="cols"><div class="col"></div><div class="col"></div></div><div class="pg"></div>`;
+  const cols = [...el.querySelectorAll('.col')], tbl = el.querySelector('.cols'), pg = el.querySelector('.pg'), ttl = el.querySelector('.ttl');
+  let p = 0, shownPage = -1;
+  const rowHtml = r => `<div class="row ${r.cls}" data-n="${r.n}"><div>${esc(r.label)}</div><div>${esc(r.v)}</div></div>`;
   const paint = () => {
-    const r = boardRows().slice(p*CFG.PER_PAGE, (p+1)*CFG.PER_PAGE), h = Math.ceil(CFG.PER_PAGE/2);
     el.classList.toggle('closing', closingSoon);
-    el.innerHTML = `<div class="hd"><span>${closingSoon ? '&#128680; AUCTION CLOSING SOON! GET YOUR FINAL BIDS IN! &#128680;' : closed ? 'Winning Bids' : 'Current Leading Bids'}</span></div>
-      <div class="cols"><div class="col">${r.slice(0,h).join('')}</div><div class="col">${r.slice(h).join('')}</div></div><div class="pg">Page ${p+1} of ${pages}</div>`;
+    const t = closed ? 'Winning Bids' : 'Current Leading Bids'; if(ttl.textContent !== t) ttl.textContent = t;
+    const rows = boardRows().slice(p*CFG.PER_PAGE, (p+1)*CFG.PER_PAGE), parts = [rows.slice(0,half), rows.slice(half)];
+    if(shownPage !== p || parts.some((part,i)=>cols[i].children.length !== part.length)){
+      parts.forEach((part,i)=>{ cols[i].innerHTML = part.map(rowHtml).join(''); });
+      pg.textContent = `Page ${p+1} of ${pages}`; shownPage = p; return;
+    }
+    parts.forEach((part,i)=>part.forEach((r,k)=>{
+      const row = cols[i].children[k], cell = row.lastElementChild, cls = 'row ' + r.cls;
+      if(row.className.trim() !== cls.trim()) row.className = cls;
+      if(row.firstElementChild.textContent !== r.label) row.firstElementChild.textContent = r.label;
+      if(cell.textContent !== r.v) cell.textContent = r.v;
+    }));
+  };
+  const turnPage = () => {
+    el.classList.add('turned'); tbl.style.opacity = 0; pg.style.opacity = 0;
+    setTimeout(()=>{ paint(); tbl.style.opacity = ''; pg.style.opacity = ''; }, 420);
   };
   paint(); el._repaint = paint;
   el._turn = step => { const np = p + step; if(np < 0 || np >= pages) return false;
     p = np; turnPage();
     clearTimeout(timer); timer = setTimeout(()=>{ if(!paused) next(); }, (pages - p) * CFG.BOARD_PAGE_MS); return true; };
-  const turnPage = () => { el.classList.add('turned'); const c = el.querySelector('.cols'), g = el.querySelector('.pg'); [c,g].forEach(x=>x && (x.style.opacity = 0)); setTimeout(()=>{ paint(); }, 420); };
   el._iv = setInterval(()=>{ if(p < pages-1){ p++; turnPage(); } }, CFG.BOARD_PAGE_MS);
   return pages * CFG.BOARD_PAGE_MS;
 }
@@ -485,13 +506,9 @@ function repaint(){
 }
 
 /* ---------- BANNERS ---------- */
-let closingTimer = null;
 function setClosing(on){
   if(on === closingSoon) return;
-  closingSoon = on; clearTimeout(closingTimer); $('closing').classList.remove('on');
-  if(!on) return;
-  const tick = show => { $('closing').classList.toggle('on', show && cur && cur.t!=='board'); closingTimer = setTimeout(()=>tick(!show), show ? CFG.CLOSING_ON_MS : CFG.CLOSING_OFF_MS); };
-  tick(true);
+  closingSoon = on; repaint();
 }
 function setClosed(on){ if(on===closed) return; closed = on; $('closed').classList.toggle('on', on); repaint(); }
 
