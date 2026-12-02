@@ -454,7 +454,7 @@ function bandHtml(d){
     : `<div class="band ${side}"><span class="no">ITEM ${pad(d.n)}</span><span class="tt">${esc(d.title)}</span><i class="run"></i></div>`;
 }
 function bulletsHtml(d){
-  return `<div class="bul"><ul>${d.bullets.map((b,i)=>`<li data-k="${d.n}:${i}" style="${TIGHT[d.n+':'+i]||''}">${esc(KEEP[d.n+':'+i] ? b.replace(/ (\S+)$/,'\u00a0$1') : b)}</li>`).join('')}</ul>${d.notes.map(n=>`<div class="note">*${esc(n)}</div>`).join('')}</div>`;
+  return `<div class="bul"><ul>${d.bullets.map((b,i)=>`<li data-k="${d.n}:${i}" style="${TIGHT[d.n+':'+i]||''}">${esc(KEEP[d.n+':'+i] ? glue(b).replace(/ (\S+)$/,'\u00a0$1') : glue(b))}</li>`).join('')}</ul>${d.notes.map(n=>`<div class="note">*${esc(n)}</div>`).join('')}</div>`;
 }
 /* One title size and one bullet size for every slide.
    The bullet size is the largest at which: every slide fits with a blank line between bullets, and the bullets marked
@@ -463,6 +463,16 @@ function bulletsHtml(d){
    is noticeable). A bullet that genuinely needs two lines fills each line as far as it will go, the way the deck does.
    If that leaves one word alone on its last line, the last two words are tied together so the line never holds one word. */
 const TIGHT = {}, KEEP = {};
+/* Dates, times, amounts and measurements never split across lines: "7 JUL 2027", "MON 01 FEB 2027", "1.5 INCHES". */
+const MON='JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER|JAN|FEB|MAR|APR|JUN|JUL|AUG|SEP|SEPT|OCT|NOV|DEC';
+function glue(t){
+  return t
+    .replace(new RegExp(`\\b(?:(MON|TUE|WED|THU|FRI|SAT|SUN) )?(\\d{1,2}(?:ST|ND|RD|TH)?) (${MON})(?: (\\d{4}))?\\b`,'g'), m=>m.replace(/ /g,'\u00a0'))
+    .replace(new RegExp(`\\b(${MON}) (\\d{4})\\b`,'g'), m=>m.replace(/ /g,'\u00a0'))
+    .replace(/\bDAY (\d) \(([^)]*)\)/g, m=>m.replace(/ /g,'\u00a0'))
+    .replace(/\b(LA VINOTECO|LA MONUMENTAL|RED ARMY|GLASS CURTAIN|MOËT & CHANDON|BON SECOURS HOSPITAL CORK|EUNICE POWER|RICHARD ASHCROFT|FITZGERALD MENSWEAR|ROBERT JACKSON|LISMORE CASTLE|CASHEL PALACE HOTEL|ENGLISH MARKET)\b/g, m=>m.replace(/ /g,'\u00a0'))
+    .replace(/\b(\d[\d.,]*) (INCHES|INCH|NIGHTS?|DAYS?|BOTTLES?|TICKETS|COURSE|STAR|SEAT|PEOPLE|GUESTS)\b/g, m=>m.replace(/ /g,'\u00a0'));
+}
 function calibrate(){
   const host = document.createElement('section');
   host.className = 'scene'; host.style.visibility = 'hidden';

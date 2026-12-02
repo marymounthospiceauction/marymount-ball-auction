@@ -788,7 +788,19 @@ const DECK = [
 1.0
 ],
 "title": "BALLYMALOE COOKING EXPERIENCE",
-"board": "BALLYMALOE COOKING EXPERIENCE"
+"board": "BALLYMALOE COOKING EXPERIENCE",
+"secs": 19.4,
+"photos": [
+  "media/item16_1.jpg",
+  "media/item16_2.jpg",
+  "media/item16_3.jpg",
+  "media/item16_4.jpg",
+  "media/item16_5.jpg",
+  "media/item16_6.jpg",
+  "media/item16_7.jpg",
+  "media/item16_8.jpg",
+  "media/item16_9.jpg"
+]
 },
 {
 "n": 17,
@@ -1516,7 +1528,18 @@ const DECK = [
 1.0
 ],
 "title": "HAYFIELD MANOR 5 STAR HOTEL",
-"board": "HAYFIELD MANOR 5 STAR HOTEL"
+"board": "HAYFIELD MANOR 5 STAR HOTEL",
+"secs": 19.4,
+"photos": [
+  "media/item32_1.jpg",
+  "media/item32_2.jpg",
+  "media/item32_3.jpg",
+  "media/item32_4.jpg",
+  "media/item32_5.jpg",
+  "media/item32_6.jpg",
+  "media/item32_7.jpg",
+  "media/item32_8.jpg"
+]
 },
 {
 "n": 33,
@@ -1875,7 +1898,18 @@ const DECK = [
 0.9447
 ],
 "title": "TOTTENHAM vs MAN UTD VIP TICKETS",
-"board": "TOTTENHAM vs MAN UTD VIP TICKETS"
+"board": "TOTTENHAM vs MAN UTD VIP TICKETS",
+"secs": 19.4,
+"photos": [
+  "media/item39_1.jpg",
+  "media/item39_2.jpg",
+  "media/item39_3.jpg",
+  "media/item39_4.jpg",
+  "media/item39_5.jpg",
+  "media/item39_6.jpg",
+  "media/item39_7.jpg",
+  "media/item39_8.jpg"
+]
 },
 {
 "n": 40,
@@ -2039,7 +2073,7 @@ const DECK = [
 {
 "n": 44,
 "slide": 63,
-"video": null,
+"video": "44_Garth_Brooks",
 "pieces": [],
 "logos": [
 {
@@ -2073,7 +2107,8 @@ const DECK = [
 1.0
 ],
 "title": "GARTH BROOKS & MONTENOTTE STAY",
-"board": "GARTH BROOKS & MONTENOTTE STAY"
+"board": "GARTH BROOKS & MONTENOTTE STAY",
+"secs": 18.5
 },
 {
 "n": 45,
