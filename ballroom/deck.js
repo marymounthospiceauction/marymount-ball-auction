@@ -581,7 +581,7 @@ const DECK = [
 {
 "n": 13,
 "slide": 16,
-"video": "13_Kelleher",
+"video": null,
 "pieces": [
 {
 "f": "crops/i13_p0.jpg",
@@ -662,7 +662,15 @@ const DECK = [
 ],
 "title": "CAOIMHÍN KELLEHER MATCH PLUS MEET & GREET",
 "board": "CAOIMHÍN KELLEHER MATCH PLUS MEET & GREET",
-"secs": 16.0
+"secs": 16.0,
+"photos": [
+  "media/item13_q1.jpg",
+  "media/item13_k2.jpg",
+  "media/item13_q3.jpg",
+  "media/item13_k3.jpg",
+  "media/item13_q2.jpg",
+  "media/item13_k4.jpg"
+]
 },
 {
 "n": 14,
