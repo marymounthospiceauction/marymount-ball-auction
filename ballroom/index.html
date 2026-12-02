@@ -393,7 +393,7 @@ function buildItem(el, d){
     : `<img class="piece" style="${box(p.b)}" src="${esc(p.f)}" alt="">`).join('');
   const lg = d.logos, n = lg.length;
   const [lh, lw] = n<=1 ? [180,460] : n===2 ? [128,220] : n===3 ? [96,215] : [80,140];
-  const logos = n ? `<div class="donor" style="--lh:${lh}px;--lw:${lw}px">${lg.map(p=>p.text ? `<span class="dname">${esc(p.text)}</span>` : `<img src="${esc(p.f)}" alt="">`).join('')}</div>` : '';
+  const logos = n ? `<div class="donor" style="--lh:${lh}px;--lw:${lw}px">${lg.map(p=>p.text ? `<span class="dname">${esc(p.text)}</span>` : `<img src="${esc(p.f)}" alt=""${p.h ? ` style="height:${p.h}px;max-width:none"` : ''}>`).join('')}</div>` : '';
   const band = bandHtml(d);
   const bullets = bulletsHtml(d);
   const kd = d.kd ? `<div class="kd">Kindly donated by</div>` : '';

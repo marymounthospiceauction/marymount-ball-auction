@@ -1110,11 +1110,12 @@ const DECK = [
 {
 "n": 25,
 "slide": 32,
-"video": "25_Strut",
+"video": null,
 "pieces": [],
 "logos": [
 {
-"f": "crops/i25_l0.jpg",
+"f": "logos/amari.png",
+"h": 26,
 "b": [
 0.6318,
 0.8068,
@@ -1123,7 +1124,8 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i25_l1.jpg",
+"f": "logos/olori.png",
+"h": 64,
 "b": [
 0.8777,
 0.7983,
@@ -1132,7 +1134,8 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i25_l2.jpg",
+"f": "logos/maryborough.png",
+"h": 110,
 "b": [
 0.7691,
 0.8408,
@@ -1163,7 +1166,17 @@ const DECK = [
 ],
 "title": "STRUT YOUR STUFF!",
 "board": "STRUT YOUR STUFF!",
-"secs": 9.3,
+"photos": [
+  "media/item25_1.jpg",
+  "media/item25_2.jpg",
+  "media/item25_3.jpg",
+  "media/item25_4.jpg",
+  "media/item25_5.jpg",
+  "media/item25_6.jpg",
+  "media/item25_7.jpg",
+  "media/item25_8.jpg"
+],
+"secs": 19.4,
 "one": [
 0
 ]
