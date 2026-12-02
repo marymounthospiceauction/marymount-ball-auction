@@ -360,14 +360,14 @@ function show(s){
   warmNext();
   timer = setTimeout(()=>{ if(!paused) next(); }, ms);
 }
-function release(o){ o.querySelectorAll('video').forEach(v=>{ v.pause(); v.removeAttribute('src'); v.load(); }); clearInterval(o._iv); o.remove(); }
+function release(o){ o.querySelectorAll('video').forEach(v=>{ v.pause(); v.removeAttribute('src'); v.load(); }); clearInterval(o._iv); (o._ivs||[]).forEach(clearInterval); o.remove(); }
 const warmed = new Set();
 function warmImg(src){ if(!src || warmed.has(src)) return; warmed.add(src); const i = new Image(); i.src = src; }
 function warmNext(){
   for(let i=1;i<=2;i++){ const s = SEQ[(pos+i)%SEQ.length];
     if(s.t==='static') warmImg(s.src);
     const d = s.t==='item' && byN.get(s.n); if(!d) continue;
-    [d.main, ...d.pieces, ...d.logos].forEach(p=>p && warmImg(p.f)); (d.photos||[]).forEach(warmImg);
+    [d.main, ...d.pieces, ...d.logos].forEach(p=>p && p.f && warmImg(p.f)); (d.photos||[]).forEach(warmImg); d.pieces.forEach(p=>(p.photos||[]).forEach(warmImg));
     if(d.video && !warmed.has(d.video)){ warmed.add(d.video); fetch(`media/${d.video}.mp4`).catch(()=>{}); } }
 }
 
@@ -384,7 +384,10 @@ function buildItem(el, d){
     else inner = `<img src="${esc(d.main.f)}" alt="">`;
     media = `<div class="media" style="${box(d.main.b)}">${inner}</div>`;
   }
-  const pieces = d.pieces.map(p=>`<img class="piece" style="${box(p.b)}" src="${esc(p.f)}" alt="">`).join('');
+  // A piece with "photos" cycles like the main frame does; any other piece is a still.
+  const pieces = d.pieces.map(p=>p.photos
+    ? `<div class="media" style="${box(p.b)}">${p.photos.map((f,i)=>`<img class="ph${i?'':' on'}" src="${esc(f)}" alt="">`).join('')}</div>`
+    : `<img class="piece" style="${box(p.b)}" src="${esc(p.f)}" alt="">`).join('');
   const lg = d.logos, n = lg.length;
   const [lh, lw] = n<=1 ? [180,460] : n===2 ? [128,220] : n===3 ? [96,215] : [80,140];
   const logos = n ? `<div class="donor" style="--lh:${lh}px;--lw:${lw}px">${lg.map(p=>p.text ? `<span class="dname">${esc(p.text)}</span>` : `<img src="${esc(p.f)}" alt="">`).join('')}</div>` : '';
@@ -400,7 +403,9 @@ function buildItem(el, d){
   el.innerHTML = media + pieces + band + bullets + kd + logos + bid;
   el._d = d;
   paintItem(el);
-  if(d.photos){ const ims=[...el.querySelectorAll('.ph')]; let i=0; el._iv=setInterval(()=>{ ims[i].classList.remove('on'); i=(i+1)%ims.length; ims[i].classList.add('on'); }, (parseFloat(el.style.getPropertyValue('--hold'))*1000 - 1000)/ims.length); }
+  // Each frame holding two or more photos cycles them evenly across the hold.
+  el._ivs = [...el.querySelectorAll('.media')].map(m=>{ const ims=[...m.querySelectorAll('.ph')]; if(ims.length<2) return 0; let i=0;
+    return setInterval(()=>{ ims[i].classList.remove('on'); i=(i+1)%ims.length; ims[i].classList.add('on'); }, (parseFloat(el.style.getPropertyValue('--hold'))*1000 - 1000)/ims.length); });
   const v = el.querySelector('video'); if(v) v.addEventListener('error',()=>{ v.replaceWith(Object.assign(document.createElement('img'),{src:d.main.f})); });
   return isGN ? d.lots.map(l=>l[0]) : [d.n];
 }

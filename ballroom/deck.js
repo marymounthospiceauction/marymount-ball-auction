@@ -585,6 +585,10 @@ const DECK = [
 "pieces": [
 {
 "f": "crops/i13_p0.jpg",
+"photos": [
+  "media/item13_p1.jpg",
+  "media/item13_p2.jpg"
+],
 "b": [
 0.013,
 0.0267,
