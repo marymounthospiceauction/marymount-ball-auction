@@ -412,7 +412,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i9_l0.jpg",
+"f": "logos/volvo_jp.png",
 "b": [
 0.6926,
 0.7861,
@@ -991,7 +991,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i22_l0.jpg",
+"f": "logos/caseys.png",
 "b": [
 0.6769,
 0.7849,
@@ -1031,49 +1031,8 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i23_l0.jpg",
-"b": [
-0.6414,
-0.7861,
-0.0997,
-0.0632
-]
-},
-{
-"f": "crops/i23_l1.jpg",
-"b": [
-0.8204,
-0.7618,
-0.0738,
-0.13
-]
-},
-{
-"f": "crops/i23_l2.jpg",
-"b": [
-0.5908,
-0.8603,
-0.1257,
-0.0778
-]
-},
-{
-"f": "crops/i23_l3.jpg",
-"b": [
-0.7165,
-0.8104,
-0.1038,
-0.1373
-]
-},
-{
-"f": "crops/i23_l4.jpg",
-"b": [
-0.8989,
-0.8068,
-0.0813,
-0.1446
-]
+"f": "logos/item23_restaurants.png",
+"b": [0.6, 0.77, 0.38, 0.2]
 }
 ],
 "main": {
@@ -1097,7 +1056,16 @@ const DECK = [
 0.7029
 ],
 "title": "TASTE OF CORK",
-"board": "TASTE OF CORK"
+"board": "TASTE OF CORK",
+"secs": 17.4,
+"photos": [
+  "media/item23_1.jpg",
+  "media/item23_2.jpg",
+  "media/item23_3.jpg",
+  "media/item23_4.jpg",
+  "media/item23_5.jpg",
+  "media/item23_6.jpg"
+]
 },
 {
 "n": 24,
