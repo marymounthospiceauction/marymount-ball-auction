@@ -540,7 +540,9 @@ Marymount Ball Committee</div>
 
     // Shown when a bid was sent but no clear answer came back, so it may or
     // may not have been saved. Must not contain "closed" or "mobile".
-    const BID_UNCONFIRMED_MESSAGE = "We could not confirm your bid. Please check the leading bids before trying again, or ask at the auction desk.";
+    // Two versions: a guest who unticked WhatsApp will get no confirmation.
+    const BID_UNCONFIRMED_MESSAGE = "We didn't get a reply, but your bid may already be in. Please don't bid again yet. If it went through, you'll get a WhatsApp confirmation within 2 minutes and your bid will show on the leading bids. No confirmation after 2 minutes? Try again or ask at the auction desk.";
+    const BID_UNCONFIRMED_NO_WHATSAPP_MESSAGE = "We didn't get a reply, but your bid may already be in. Please don't bid again yet. Check the leading bids in 2 minutes. If your bid isn't showing, try again or ask at the auction desk.";
     const CONNECTION_MESSAGE = "We could not connect. Please check your signal and refresh the page.";
 
     // Longer than the server's 20 second wait for the bid lock plus its own work.
@@ -885,7 +887,9 @@ Marymount Ball Committee`;
      */
     async function apiRequest(payload) {
       const isBid = payload.action === "submitBid";
-      const failMessage = isBid ? BID_UNCONFIRMED_MESSAGE : CONNECTION_MESSAGE;
+      const failMessage = !isBid
+        ? CONNECTION_MESSAGE
+        : (payload.consent === "Yes" ? BID_UNCONFIRMED_MESSAGE : BID_UNCONFIRMED_NO_WHATSAPP_MESSAGE);
 
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       const timer = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : null;
