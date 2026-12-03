@@ -1091,7 +1091,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i24_l0.jpg",
+"f": "logos/cashelpalace.png",
 "b": [
 0.7254,
 0.7801,
@@ -1114,7 +1114,7 @@ const DECK = [
 "FIVE-STAR LUXURY AND SPA IN A METICULOUSLY RESTORED PALLADIAN MANOR",
 "SPECTACULARLY LOCATED BESIDE THE ROCK OF CASHEL, SURROUNDED BY NATURE AND HISTORY"
 ],
-"notes": [],
+"notes": ["PLEASE NOTE SOME RESTRICTIONS ON BOOKING DATES MAY APPLY"],
 "kd": true,
 "band": [
 0.2992,
