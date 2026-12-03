@@ -2175,7 +2175,11 @@ const DECK = [
 0.8388
 ],
 "title": "WHITE GOLD & DIAMOND PENDANT",
-"board": "WHITE GOLD & DIAMOND PENDANT"
+"board": "WHITE GOLD & DIAMOND PENDANT",
+"photos": [
+"media/item45_1.jpg",
+"media/item45_2.jpg"
+]
 },
 {
 "n": 46,
