@@ -1291,7 +1291,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i27_l0.jpg",
+"f": "logos/nyx.png",
 "b": [
 0.7561,
 0.7886,
@@ -1323,7 +1323,18 @@ const DECK = [
 0.7473
 ],
 "title": "NYX HOTEL LONDON",
-"board": "NYX HOTEL LONDON"
+"board": "NYX HOTEL LONDON",
+"secs": 19.4,
+"photos": [
+"media/item27_1.jpg",
+"media/item27_2.jpg",
+"media/item27_3.jpg",
+"media/item27_4.jpg",
+"media/item27_5.jpg",
+"media/item27_6.jpg",
+"media/item27_7.jpg",
+"media/item27_8.jpg"
+]
 },
 {
 "n": 28,
@@ -1503,7 +1514,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i32_l0.jpg",
+"f": "logos/hayfield.png",
 "b": [
 0.737,
 0.7825,
@@ -1553,7 +1564,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i33_l0.jpg",
+"f": "logos/fitzgerald.png",
 "b": [
 0.6899,
 0.7752,
