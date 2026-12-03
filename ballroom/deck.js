@@ -1797,26 +1797,7 @@ const DECK = [
 "n": 38,
 "slide": 51,
 "video": null,
-"pieces": [
-{
-"f": "crops/i38_p1.jpg",
-"b": [
-0.0533,
-0.1786,
-0.0594,
-0.2576
-]
-},
-{
-"f": "crops/i38_p2.jpg",
-"b": [
-0.097,
-0.0753,
-0.138,
-0.3609
-]
-}
-],
+"pieces": [],
 "logos": [
 {
 "f": "logos/edwarddillon.png",
@@ -1838,12 +1819,12 @@ const DECK = [
 }
 ],
 "main": {
-"f": "crops/i38_main.jpg",
+"f": "media/item38_4.jpg",
 "b": [
-0.1954,
-0.0437,
-0.1592,
-0.3584
+0.0167,
+0.0352,
+0.4447,
+0.4435
 ]
 },
 "bullets": [
@@ -1858,7 +1839,15 @@ const DECK = [
 1
 ],
 "title": "STOCK UP YOUR DRINKS CABINET",
-"board": "STOCK UP YOUR DRINKS CABINET"
+"board": "STOCK UP YOUR DRINKS CABINET",
+"photos": [
+"media/item38_4.jpg",
+"media/item38_1.jpg",
+"media/item38_2.jpg",
+"media/item38_3.jpg",
+"media/item38_4.jpg"
+],
+"secs": 19.4
 },
 {
 "n": 39,
