@@ -1603,7 +1603,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i34_l0.jpg",
+"f": "logos/tonys.png",
 "b": [
 0.7036,
 0.8044,
@@ -1612,7 +1612,7 @@ const DECK = [
 ]
 },
 {
-"f": "crops/i34_l1.jpg",
+"f": "logos/moxy.png",
 "b": [
 0.8026,
 0.8044,
@@ -1642,7 +1642,18 @@ const DECK = [
 1
 ],
 "title": "GENTLEMEN - SHOP AND STAY IN STYLE",
-"board": "GENTLEMEN - SHOP AND STAY IN STYLE"
+"board": "GENTLEMEN - SHOP AND STAY IN STYLE",
+"secs": 19.4,
+"photos": [
+"media/item34_1.jpg",
+"media/item34_2.jpg",
+"media/item34_3.jpg",
+"media/item34_4.jpg",
+"media/item34_5.jpg",
+"media/item34_6.jpg",
+"media/item34_7.jpg",
+"media/item34_8.jpg"
+]
 },
 {
 "n": 35,
