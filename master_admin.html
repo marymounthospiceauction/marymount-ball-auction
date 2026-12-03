@@ -300,6 +300,20 @@
     .tc-item.active.tc-above  { background: var(--grn-bg);         border-color: var(--grn-bdr); }
     .tc-item:hover { color: var(--white); }
 
+    /* FILTERED TOTALS (items panel). Only shown while a filter is on. */
+    .lb-totals { display: none; flex-shrink: 0; background: var(--grn-bg); border-bottom: 1px solid var(--grn-bdr);
+                 padding: 6px 12px; font-size: 0.68rem; color: #bbf7d0; }
+    .lb-totals.show { display: block; }
+    .lb-tot-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .lb-tot-head b { color: var(--green); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .lb-tot-win { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+                  margin-top: 5px; padding-top: 5px; border-top: 0.5px solid var(--grn-bdr); }
+    .lb-tot-win .who  { color: var(--white); font-weight: 700; }
+    .lb-tot-win .mob  { color: var(--dim); font-variant-numeric: tabular-nums; margin-left: 6px; }
+    .lb-tot-win .its  { display: block; color: var(--muted); font-size: 0.6rem; margin-top: 1px; }
+    .lb-tot-win .owe  { color: var(--green); font-weight: 800; font-size: 0.95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .lb-tot-warn { margin-top: 4px; color: #fdba74; font-size: 0.6rem; }
+
     .lb-item-bids { display: none; background: var(--s4); }
     .lb-item-group.open .lb-item-bids { display: block; }
 
@@ -667,7 +681,7 @@
         </div>
       </div>
       <div class="filter-bar">
-        <input class="filter-input" id="fLbSearch" placeholder="Search item or description" oninput="renderItems()" />
+        <input class="filter-input" id="fLbSearch" placeholder="Search item, description, winner or mobile" oninput="renderItems()" />
         <select class="filter-input" id="fLbTarget" onchange="renderItems()" style="flex: 0 1 130px;">
           <option value="">All targets</option>
           <option value="BELOW">Below</option>
@@ -680,6 +694,7 @@
         <div class="filter-reset" onclick="resetItemFilters()" title="Clear every filter on this panel">↺ Reset</div>
       </div>
       <div class="target-counts" id="targetCounts"></div>
+      <div class="lb-totals" id="lbTotals"></div>
       <div class="panel-body" id="leadingBids">
         <div class="empty">Loading...</div>
       </div>
@@ -1656,15 +1671,25 @@
         <span class="tc-n">${counts[val]}</span> ${label}
       </div>`).join("");
 
+    // Search also matches the winning bidder's name, or their mobile when
+    // at least 4 digits are typed (so "ITEM 01" never matches a phone).
+    const qDigits = q.replace(/\D/g, "");
+    const winnerMatches = b =>
+      (b.name || "").toUpperCase().includes(q) ||
+      (qDigits.length >= 4 && (b.mobile || "").replace(/\D/g, "").includes(qDigits));
+
     let list = allItems;
     if (q === "##JOINT") {
       list = list.filter(it => jointMap.has(it.itemNumber));
     } else if (q) {
       list = list.filter(it =>
         (it.item || "").toUpperCase().includes(q) ||
-        (it.description || "").toUpperCase().includes(q));
+        (it.description || "").toUpperCase().includes(q) ||
+        winningBidsOf(it).some(winnerMatches));
     }
     if (targetQ) list = list.filter(it => it.status === targetQ);
+
+    renderItemTotals(list, q, targetQ, winnerMatches);
 
     if (!list.length) {
       const msg = targetQ ? "No items are currently " + targetQ.toLowerCase() + "."
@@ -1748,6 +1773,72 @@
 
     document.getElementById("leadingUpdated").textContent =
       list.length + (list.length === allItems.length ? " items" : " of " + allItems.length);
+  }
+
+  /** Winning bids on one item, ignored bids left out. */
+  function winningBidsOf(it) {
+    const ids = new Set(it.winnerBidIds || []);
+    return bidsForItem(it.itemNumber).filter(b => b.bidId && ids.has(b.bidId) && b.legit !== false);
+  }
+
+  /**
+   * Totals bar for the items panel. Hidden when no filter is on.
+   * Line 1: winning total across the items on screen.
+   * Then, when the search matches a winner, one line per winner with what
+   * they owe. Winners are grouped by mobile, not name, because the same
+   * person can type their name differently on different bids.
+   */
+  function renderItemTotals(list, q, targetQ, winnerMatches) {
+    const box = document.getElementById("lbTotals");
+    if (!q && !targetQ) { box.classList.remove("show"); box.innerHTML = ""; return; }
+
+    const itemsTotal = list.reduce((s, it) => s + (Number(it.winningTotal) || 0), 0);
+    let html = `
+      <div class="lb-tot-head">
+        <span>${list.length} of ${allItems.length} items shown · winning total</span>
+        <b>${euro(itemsTotal)}</b>
+      </div>`;
+
+    if (q && q !== "##JOINT") {
+      const groups = new Map();
+      list.forEach(it => {
+        winningBidsOf(it).filter(winnerMatches).forEach(b => {
+          const mob = (b.mobile || "").replace(/\D/g, "");
+          const key = mob || ("N:" + (b.name || "").trim().toUpperCase());
+          if (!groups.has(key)) groups.set(key, { names: new Map(), mobile: b.mobile || "", items: [], sum: 0 });
+          const g = groups.get(key);
+          const nm = (b.name || "").trim();
+          if (nm && !g.names.has(nm.toUpperCase())) g.names.set(nm.toUpperCase(), nm);   // case only differences are one name
+          g.items.push(b.item || it.item);
+          g.sum += Number(b.amount) || 0;
+        });
+      });
+
+      const list2 = [...groups.values()].sort((a, b) => b.sum - a.sum);
+      list2.forEach(g => {
+        const names = [...g.names.values()];
+        html += `
+          <div class="lb-tot-win">
+            <div>
+              <span class="who">${escHtml(names[0] || "No name")}</span>${g.mobile ? `<span class="mob">${escHtml(g.mobile)}</span>` : ""}
+              <span class="its">${g.items.length} item${g.items.length === 1 ? "" : "s"}: ${escHtml(g.items.join(", "))}</span>
+              ${names.length > 1 ? `<div class="lb-tot-warn">Also entered as ${escHtml(names.slice(1).join(", "))}. Same mobile, so counted together.</div>` : ""}
+            </div>
+            <div class="owe">${euro(g.sum)}</div>
+          </div>`;
+      });
+
+      // Same name on two mobiles: could be one person with two phones, or two people.
+      const byName = new Map();
+      list2.forEach(g => g.names.forEach((n, k) => byName.set(k, { n, c: (byName.has(k) ? byName.get(k).c : 0) + 1 })));
+      const clash = [...byName.values()].filter(v => v.c > 1).map(v => v.n);
+      if (clash.length) {
+        html += `<div class="lb-tot-warn">⚠ ${escHtml(clash.join(", "))} appears on more than one mobile. Check whether that is one person before adding the totals together.</div>`;
+      }
+    }
+
+    box.innerHTML = html;
+    box.classList.add("show");
   }
 
 function toggleExpandLabel() {
