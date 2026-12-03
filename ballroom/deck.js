@@ -21,9 +21,9 @@ const DECK = [
 "f": "crops/i1_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -63,9 +63,9 @@ const DECK = [
 "f": "crops/i2_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -105,9 +105,9 @@ const DECK = [
 "f": "crops/i3_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -145,9 +145,9 @@ const DECK = [
 "f": "crops/i4_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -222,9 +222,9 @@ const DECK = [
 "f": "crops/i5_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.3941,
-0.4192
+0.0296,
+0.3852,
+0.4098
 ]
 },
 "bullets": [
@@ -264,9 +264,9 @@ const DECK = [
 "f": "crops/i6_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -315,9 +315,9 @@ const DECK = [
 "f": "crops/i7_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -383,9 +383,9 @@ const DECK = [
 "f": "crops/i8_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.3941,
-0.4192
+0.0296,
+0.3852,
+0.4098
 ]
 },
 "bullets": [
@@ -425,9 +425,9 @@ const DECK = [
 "f": "crops/i9_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -466,9 +466,9 @@ const DECK = [
 "f": "crops/i10_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -516,9 +516,9 @@ const DECK = [
 "f": "crops/i11_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -536,7 +536,7 @@ const DECK = [
 ],
 "title": "EU COMMISSIONER DINNER",
 "board": "EU COMMISSIONER DINNER",
-"secs": 17.5
+"secs": 19.4
 },
 {
 "n": 12,
@@ -558,9 +558,9 @@ const DECK = [
 "f": "crops/i12_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -682,9 +682,9 @@ const DECK = [
 "f": "crops/i14_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -722,9 +722,9 @@ const DECK = [
 "f": "crops/i15_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -771,9 +771,9 @@ const DECK = [
 "f": "crops/i16_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -822,9 +822,9 @@ const DECK = [
 "f": "crops/i17_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -906,9 +906,9 @@ const DECK = [
 "f": "crops/i20_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.3941,
-0.4192
+0.0296,
+0.3852,
+0.4098
 ]
 },
 "bullets": [
@@ -974,9 +974,9 @@ const DECK = [
 "f": "crops/i21_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.3941,
-0.4192
+0.0296,
+0.3852,
+0.4098
 ]
 },
 "bullets": [
@@ -1016,9 +1016,9 @@ const DECK = [
 "f": "crops/i22_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1056,9 +1056,9 @@ const DECK = [
 "f": "crops/i23_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1104,9 +1104,9 @@ const DECK = [
 "f": "crops/i24_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1165,9 +1165,9 @@ const DECK = [
 "f": "crops/i25_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1254,9 +1254,9 @@ const DECK = [
 "f": "crops/i26_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1306,9 +1306,9 @@ const DECK = [
 "f": "crops/i27_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1358,9 +1358,9 @@ const DECK = [
 "f": "crops/i28_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1457,9 +1457,9 @@ const DECK = [
 "f": "crops/i30_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1486,9 +1486,9 @@ const DECK = [
 "f": "crops/i31_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1529,9 +1529,9 @@ const DECK = [
 "f": "crops/i32_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1579,9 +1579,9 @@ const DECK = [
 "f": "crops/i33_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1627,9 +1627,9 @@ const DECK = [
 "f": "crops/i34_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1677,9 +1677,9 @@ const DECK = [
 "f": "crops/i35_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1765,9 +1765,9 @@ const DECK = [
 "f": "crops/i37_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1822,9 +1822,9 @@ const DECK = [
 "f": "media/item38_4.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1897,9 +1897,9 @@ const DECK = [
 "f": "crops/i39_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.3941,
-0.4192
+0.0296,
+0.3852,
+0.4098
 ]
 },
 "bullets": [
@@ -1949,9 +1949,9 @@ const DECK = [
 "f": "crops/i40_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -2028,9 +2028,9 @@ const DECK = [
 "f": "crops/i42_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -2068,9 +2068,9 @@ const DECK = [
 "f": "crops/i43_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -2108,9 +2108,9 @@ const DECK = [
 "f": "crops/i44_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -2192,9 +2192,9 @@ const DECK = [
 "f": "crops/i46_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -2210,16 +2210,16 @@ const DECK = [
 ],
 "title": "BJÖRN BORG TENNIS SHIRT",
 "board": "BJÖRN BORG TENNIS SHIRT",
-"secs": 14.4
+"secs": 16.3
 },
 {
 "n": 47,
 "slide": 66,
-"video": null,
+"video": "47_Rosleague",
 "pieces": [],
 "logos": [
 {
-"f": "crops/i47_l0.jpg",
+"f": "logos/rosleague.png",
 "b": [
 0.7145,
 0.7995,
@@ -2232,9 +2232,9 @@ const DECK = [
 "f": "crops/i47_main.jpg",
 "b": [
 0.0167,
-0.0278,
-0.4352,
-0.4352
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -2249,7 +2249,8 @@ const DECK = [
 0.8545
 ],
 "title": "ROSLEAGUE MANOR HOUSE HOTEL",
-"board": "ROSLEAGUE MANOR HOUSE HOTEL"
+"board": "ROSLEAGUE MANOR HOUSE HOTEL",
+"secs": 19.4
 }
 ];
 const BOARD_LABELS = [[1,"ITEM 01 - WIMBLEDON 2027 VIP CENTRE COURT"],[2,"ITEM 02 - HOUSTON ASTROS FIRST PITCH"],[3,"ITEM 03 - MADRID 2027 FORMULA 1"],[4,"ITEM 04 - JUNIOR RYDER CUP PACKAGE"],[5,"ITEM 05 - REAL MADRID vs ATLÉTICO MADRID VIP TICKETS"],[6,"ITEM 06 - GOODWOOD FESTIVAL OF SPEED"],[7,"ITEM 07 - WINE LOVERS BARCELONA TRIP"],[8,"ITEM 08 - LIVERPOOL vs HULL VIP TICKETS"],[9,"ITEM 09 - NIGHT AT THE 3ARENA"],[10,"ITEM 10 - CORK HARBOUR FLIGHT EXPERIENCE"],[11,"ITEM 11 - EU COMMISSIONER DINNER"],[12,"ITEM 12 - MONACO 2027 FORMULA 1"],[13,"ITEM 13 - CAOIMHÍN KELLEHER MATCH PLUS MEET & GREET"],[14,"ITEM 14 - ROBBIE WILLIAMS at THOMOND PARK"],[15,"ITEM 15 - LISMORE CASTLE DINNER & OPERA"],[16,"ITEM 16 - BALLYMALOE COOKING EXPERIENCE"],[17,"ITEM 17 - GRAHAM NORTON - 28 JAN 2027"],[18,"ITEM 18 - GRAHAM NORTON - 4 FEB 2027"],[19,"ITEM 19 - GRAHAM NORTON - 11 FEB 2027"],[20,"ITEM 20 - SIX NATIONS - IRELAND vs ENGLAND"],[21,"ITEM 21 - MAN UTD vs BRIGHTON VIP TICKETS"],[22,"ITEM 22 - CASEYS FURNITURE & HOME STYLING"],[23,"ITEM 23 - TASTE OF CORK"],[24,"ITEM 24 - CASHEL PALACE 5 STAR HOTEL"],[25,"ITEM 25 - STRUT YOUR STUFF!"],[26,"ITEM 26 - VICTORIAN QUARTER SELECTION"],[27,"ITEM 27 - NYX HOTEL LONDON"],[28,"ITEM 28 - ALL IRELAND FINAL 2027 TICKETS"],[29,"ITEM 29 - DELUXE CHRISTMAS WINES"],[30,"ITEM 30 - KEITH O'BRIEN PAINTING"],[31,"ITEM 31 - OASIS LIVE 2027 IN SLANE TICKETS"],[32,"ITEM 32 - HAYFIELD MANOR 5 STAR HOTEL"],[33,"ITEM 33 - GENTLEMAN'S SUIT"],[34,"ITEM 34 - GENTLEMEN - SHOP AND STAY IN STYLE"],[35,"ITEM 35 - CHRISTMAS DRINKS CASE"],[36,"ITEM 36 - ROBERT JACKSON PAINTING"],[37,"ITEM 37 - LADIES - SHOP AND DINE IN STYLE"],[38,"ITEM 38 - STOCK UP YOUR DRINKS CABINET"],[39,"ITEM 39 - TOTTENHAM vs MAN UTD VIP TICKETS"],[40,"ITEM 40 - MUNSTER SIGNED JERSEY & BALL"],[41,"ITEM 41 - MANCHESTER UTD LEGENDS JERSEY"],[42,"ITEM 42 - BON SECOURS HEALTH SCREENING"],[43,"ITEM 43 - ROBOT WINDOW CLEANING SYSTEM"],[44,"ITEM 44 - GARTH BROOKS & MONTENOTTE STAY"],[45,"ITEM 45 - WHITE GOLD & DIAMOND PENDANT"],[46,"ITEM 46 - BJÖRN BORG TENNIS SHIRT"],[47,"ITEM 47 - ROSLEAGUE MANOR HOUSE HOTEL"]];
