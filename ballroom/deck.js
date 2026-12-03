@@ -1394,7 +1394,7 @@ const DECK = [
 ],
 "logos": [
 {
-"f": "crops/i29_l0.jpg",
+"f": "logos/curiouswines.png",
 "b": [
 0.6113,
 0.808,
