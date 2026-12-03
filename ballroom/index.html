@@ -81,10 +81,10 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
   font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:var(--kf,62px);color:#111;white-space:nowrap;overflow:hidden}
 
 /* Graham Norton: three lots on one slide */
-.gn{position:absolute;left:845px;top:32px;width:1018px;height:470px;background:#000;padding:16px;display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
-.gn .r{display:grid;grid-template-columns:1fr 360px;gap:16px}
+.gn{position:absolute;left:898px;top:38px;width:960px;height:470px;background:#000;padding:16px;display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
+.gn .r{display:grid;grid-template-columns:1fr 320px;gap:14px}
 .gn .c{background:linear-gradient(180deg,#fffdf0,#f8d567);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.gn .c.l{font-weight:700;font-size:38px;color:#e00;white-space:nowrap}
+.gn .c.l{font-weight:700;font-size:35px;color:#e00;white-space:nowrap}
 .gn .c.a{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:92px;color:#ea0a0a;line-height:1;white-space:nowrap}
 .gn .r.sold .c{background:linear-gradient(180deg,#f2f2f2,#cfcfcf)}
 .gn .r.sold .c.a{color:#3a3a3a;font-size:60px}
@@ -194,6 +194,11 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 #twinkle i::before{width:420%;height:1.5px}#twinkle i::after{width:1.5px;height:420%}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:scale(1)}}
 #layers{position:absolute;inset:0;z-index:2}
+/* A second set of sparkles runs round the gold frame above every slide, so the board pages shimmer at the edges too */
+#twinkle2{position:absolute;inset:0;pointer-events:none;z-index:3}
+#twinkle2 i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,250,225,.9) 30%,rgba(255,240,200,0) 70%);opacity:0;animation:tw var(--d) ease-in-out var(--w) infinite}
+#twinkle2 i::before,#twinkle2 i::after{content:"";position:absolute;left:50%;top:50%;background:rgba(255,255,255,.85);transform:translate(-50%,-50%)}
+#twinkle2 i::before{width:420%;height:1.5px}#twinkle2 i::after{width:1.5px;height:420%}
 /* Slow camera drift on every still picture (Ken Burns), alternating direction slide to slide */
 @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(var(--dx,-2%),var(--dy,-1.5%))}}
 .scene.on .media img{animation:drift var(--hold,12s) linear both}
@@ -211,6 +216,7 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 <div class="stage" id="stage">
   <div id="twinkle"></div>
   <div id="layers"></div>
+  <div id="twinkle2"></div>
   <div id="boot"></div>
   <div id="closed">THE SILENT AUCTION IS NOW CLOSED. THANK YOU FOR YOUR SUPPORT</div>
   <div id="sold" role="status"><div class="card"><div class="s1">Sold!</div><div class="s2" id="soldName"></div><div class="s3" id="soldPrice"></div></div></div>
@@ -673,6 +679,11 @@ async function boot(){
     h += `<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${(4+Math.random()*7).toFixed(1)}px;--d:${(2.6+Math.random()*3).toFixed(1)}s;--w:${(Math.random()*6).toFixed(1)}s"></i>`;
   }
   tw.innerHTML = h;
+  // Frame sparkles: on the gold border strip itself, all four sides
+  let h2=''; for(let i=0;i<22;i++){ const side=i%4, t=(4+Math.random()*92).toFixed(1), e=(0.4+Math.random()*1.1).toFixed(2);
+    const pos = side===0?`left:${t}%;top:${e}%`: side===1?`left:${t}%;top:${(98.4-e*1).toFixed(2)}%`: side===2?`left:${(e*0.6).toFixed(2)}%;top:${t}%`:`left:${(99.2-e*0.6).toFixed(2)}%;top:${t}%`;
+    h2 += `<i style="${pos};--s:${(5+Math.random()*6).toFixed(1)}px;--d:${(2.2+Math.random()*2.6).toFixed(1)}s;--w:${(Math.random()*5).toFixed(1)}s"></i>`; }
+  $('twinkle2').innerHTML = h2;
   calibrate();
   ['media/slide1.jpg','media/slide2.jpg','media/slide3.jpg'].forEach(warmImg);
   await start();
