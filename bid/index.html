@@ -271,16 +271,30 @@
     }
 
     /* Refresh sits in the title row, so it adds no height and Submit
-       still fits on one phone screen. */
+       still fits on one phone screen. A three column grid keeps the
+       title centred and gives the button its own column, so the two can
+       never overlap, even with large phone text. While refreshing, the
+       button shows a spinning arrow rather than a longer word, so its
+       width barely changes. */
     .title-row {
-      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      column-gap: 6px;
+      margin: 0 0 12px;
+    }
+
+    .title-row .title {
+      grid-column: 2;
+      margin: 0;
+      white-space: nowrap;
     }
 
     .refresh-btn {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
+      grid-column: 3;
+      justify-self: end;
+      white-space: nowrap;
+      min-width: 0;
       padding: 4px 8px;
       background: transparent;
       border: 1px solid var(--accent);
@@ -294,8 +308,19 @@
     }
 
     .refresh-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.8;
       cursor: wait;
+    }
+
+    .refresh-btn .spin {
+      display: inline-block;
+      font-size: 14px;
+      line-height: 1;
+      animation: refresh-spin 0.9s linear infinite;
+    }
+
+    @keyframes refresh-spin {
+      to { transform: rotate(360deg); }
     }
 
     .change-item-btn {
@@ -415,20 +440,24 @@
 
     /* Phones: fit the whole form on one screen so the guest never has to
        scroll. No scroll means WhatsApp's toolbar never hides or returns,
-       which is the flicker. The title band at full width is shorter than
-       the old header at 70%, so Submit has more room, not less. Check
-       Submit is still visible on load before making it any taller. */
+       which is the flicker. Spacing is tight on purpose: guests with
+       large text set on their phone need every pixel for Submit to show.
+       Check Submit is still visible on load before adding any height. */
     @media (max-width: 480px) {
       .page { padding: 4px 8px 120px; }
-      .hero { margin-bottom: 6px; }
-      .card { padding: 10px 10px 12px; }
+      .hero { margin-bottom: 5px; }
+      .card { padding: 8px 10px 10px; }
       .title { font-size: 16px; margin: 0 0 6px; }
-      .section { margin-bottom: 6px; }
-      .label { margin-bottom: 3px; }
+      .title-row { margin-bottom: 5px; }
+      .section { margin-bottom: 4px; }
+      .two-col { margin-bottom: 4px; }
+      .label { margin-bottom: 2px; }
       input[type="text"],
       input[type="email"],
       input[type="tel"],
-      select { padding: 8px 12px; }
+      select { padding: 7px 12px; }
+      .checkbox-wrap { padding: 7px 10px; }
+      .footer-note { margin-top: 8px; }
       /* Number format hint. The error message still explains the format. */
       #mobileNumber + div { display: none; }
       .btn { padding: 12px 16px; }
@@ -1216,7 +1245,7 @@ Marymount Ball Committee`;
 
       const keepNumber = itemNumberEl.value;
       refreshBidsBtnEl.disabled = true;
-      refreshBidsBtnEl.textContent = "Refreshing...";
+      refreshBidsBtnEl.innerHTML = '<span class="spin" aria-hidden="true">\u21bb</span>';
       let label = REFRESH_LABEL;
 
       try {
