@@ -94,7 +94,9 @@
 
     .item-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) calc(var(--rowH) * 2.2) max-content;
+      /* NEW BID column is reserved at 8.5 times the tag's font size, so the
+         tag always clears the price line and the column never changes width */
+      grid-template-columns: minmax(0, 1fr) calc(clamp(9px, calc(var(--rowH) * 0.26), 15px) * 8.5) max-content;
       align-items: center;
       height: var(--rowH);
       background: rgba(0,0,0,0.9);
@@ -408,15 +410,16 @@
       font-size: clamp(9px, calc(var(--rowH) * 0.26), 15px);
       letter-spacing: 0.14em;
       line-height: 1.2;
+      white-space: nowrap;
     }
-    /* Sweeping: one pass every 2.5 s for 30 s after a bid lands.
+    /* Sweeping: one pass every 2.5 s for 10 s after a bid lands.
        --sd is a negative delay set from the time already elapsed, so a
-       redraw carries on in step and the run still ends at 30 s. */
+       redraw carries on in step and the run still ends at 10 s. */
     .item-row.sweeping::after {
       content: ''; position: absolute; top: 0; bottom: 0;
       left: -45%; width: 45%; pointer-events: none;
       background: linear-gradient(100deg, transparent, rgba(246,213,139,0.38), transparent);
-      animation: bid-sweep 2.5s ease-out var(--sd, 0s) 12;
+      animation: bid-sweep 2.5s ease-out var(--sd, 0s) 4;
     }
     .item-row.lift .item-amount { animation: bid-lift 1.6s ease-out 1; }
     @keyframes bid-sweep {
@@ -759,10 +762,10 @@
        A row is queued for one gold sweep when its NEW BID text appears or
        its leading bid rises between two polls. The first poll after the
        page loads only records the state, so a reload never sweeps.
-       The row then sweeps for 30 seconds, one pass every 2.5 seconds. */
+       The row then sweeps for 10 seconds, one pass every 2.5 seconds. */
     const pendingSweep = new Map();
     const sweepStart   = new Map();   // row -> when its sweep began
-    const SWEEP_FOR_MS = 30000;       // sweep for 30 seconds after a bid
+    const SWEEP_FOR_MS = 10000;       // sweep for 10 seconds after a bid
     let lastSeen = null;
     function detectNewBids(rows) {
       const now  = Date.now();
@@ -819,7 +822,7 @@
           rowClass = 'has-new';
         }
 
-        // The 30 second sweep starts the first time the row is drawn after
+        // The 10 second sweep starts the first time the row is drawn after
         // a bid lands. Dropped if the row is not drawn within a minute.
         const now = Date.now();
         const landedAt = pendingSweep.get(rawName);
