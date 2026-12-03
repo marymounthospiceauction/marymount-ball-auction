@@ -1712,7 +1712,7 @@ const DECK = [
 }
 ],
 "main": {
-"f": "crops/i36_main.jpg",
+"f": "media/item36_painting.jpg",
 "b": [
 0.1052,
 0.0267,
@@ -2104,7 +2104,7 @@ const DECK = [
 "pieces": [],
 "logos": [
 {
-"f": "crops/i44_l0.jpg",
+"f": "logos/crane.png",
 "b": [
 0.709,
 0.7995,
