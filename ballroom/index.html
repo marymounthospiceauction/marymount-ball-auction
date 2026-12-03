@@ -16,6 +16,7 @@
 @font-face{font-family:Carlito;src:url(fonts/Carlito-Regular.ttf)}
 @font-face{font-family:Carlito;font-weight:700;src:url(fonts/Carlito-Bold.ttf)}
 @font-face{font-family:Carlito;font-style:italic;src:url(fonts/Carlito-Italic.ttf)}
+@font-face{font-family:'Dancing Local';font-weight:700;src:url(fonts/DancingScript-Bold.ttf)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
 body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
@@ -38,10 +39,10 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 /* Bid box, as the deck */
 .bidbox{position:absolute;left:1031px;top:63px;width:783px;height:237px;border:16px solid #000;
   background:linear-gradient(180deg,#fffdf0 0%,#fdeeb0 45%,#f8d567 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.bidbox .amt{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:150px;line-height:1;color:#ea0a0a;white-space:nowrap}
+.bidbox .amt{font-family:'Dancing Local','Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:150px;line-height:1;color:#ea0a0a;white-space:nowrap}
 .bidbox .amt.small{font-size:96px}
 .bidlbl{position:absolute;left:1039px;top:312px;width:768px;height:133px;display:flex;align-items:center;justify-content:center;
-  font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:84px;color:#111;white-space:nowrap}
+  font-family:'Dancing Local','Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:84px;color:#111;white-space:nowrap}
 .sold .bidbox{background:linear-gradient(180deg,#f2f2f2,#cfcfcf)}
 .sold .bidbox .amt{color:#3a3a3a}
 .stamp{position:absolute;left:1180px;top:110px;padding:2px 34px;border:8px solid #c8102e;color:#c8102e;font-weight:700;font-size:76px;letter-spacing:.08em;
@@ -78,25 +79,25 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 /* Logos sit on the gold with no box; a soft light halo keeps pale lettering (Insight, Findlater) readable. */
 .donor img{filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,255,255,.55))}
 .kd{position:absolute;left:1428px;top:690px;width:452px;height:100px;display:flex;align-items:center;justify-content:center;
-  font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:var(--kf,62px);color:#111;white-space:nowrap;overflow:hidden}
+  font-family:'Dancing Local','Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:var(--kf,62px);color:#111;white-space:nowrap;overflow:hidden}
 
 /* Graham Norton: three lots on one slide */
 .gn{position:absolute;left:898px;top:38px;width:960px;height:470px;background:#000;padding:16px;display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
 .gn .r{display:grid;grid-template-columns:1fr 320px;gap:14px}
 .gn .c{background:linear-gradient(180deg,#fffdf0,#f8d567);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .gn .c.l{font-weight:700;font-size:35px;color:#e00;white-space:nowrap}
-.gn .c.a{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:92px;color:#ea0a0a;line-height:1;white-space:nowrap}
+.gn .c.a{font-family:'Dancing Local','Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:92px;color:#ea0a0a;line-height:1;white-space:nowrap}
 .gn .r.sold .c{background:linear-gradient(180deg,#f2f2f2,#cfcfcf)}
 .gn .r.sold .c.a{color:#3a3a3a;font-size:60px}
 .gn .r.live .c{background:linear-gradient(90deg,#0f4b1c,#196e2a);color:#fff}
 .gn .r.live .c.a{color:#2ecc71;font-family:Calibri,Carlito,sans-serif;font-weight:900;font-size:64px;text-shadow:0 0 10px rgba(46,204,113,.75)}
 .gn .c.bump{animation:pop .9s ease}
-.gnlbl{position:absolute;left:1242px;top:494px;width:624px;height:133px;white-space:nowrap;display:flex;align-items:center;justify-content:center;font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:70px;color:#111}
+.gnlbl{position:absolute;left:1242px;top:494px;width:624px;height:133px;white-space:nowrap;display:flex;align-items:center;justify-content:center;font-family:'Dancing Local','Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:70px;color:#111}
 
 /* Leading bids board, as the deck */
 .board .hd{position:absolute;left:0;right:0;top:0;height:130px;display:flex;align-items:center;justify-content:center;gap:40px}
 .board .hd::before,.board .hd::after{content:"";height:5px;background:#111;flex:1;max-width:520px;margin:0 24px}
-.board .hd span{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:100px;color:#111;white-space:nowrap}
+.board .hd span{font-family:'Dancing Local','Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:100px;color:#111;white-space:nowrap}
 .board .hd .warn{display:none}
 .board.closing .hd .ttl{display:none}
 .board.closing .hd .warn{display:block}
@@ -668,7 +669,7 @@ async function start(){
 }
 async function boot(){
   const bg = new Image(); bg.src = 'media/bg_deck.jpg';
-  const fonts = ['700 40px Carlito','400 40px Carlito','italic 400 40px Carlito','700 40px "Dancing Script"','40px "Great Vibes"'].map(f=>document.fonts.load(f).catch(()=>{}));
+  const fonts = ['700 40px Carlito','400 40px Carlito','italic 400 40px Carlito','700 40px "Dancing Local"','700 40px "Dancing Script"','40px "Great Vibes"'].map(f=>document.fonts.load(f).catch(()=>{}));
   await Promise.race([Promise.all([bg.decode().catch(()=>{}), ...fonts]), new Promise(r=>setTimeout(r, 6000))]);
   stage.classList.add('ready');
   const tw = $('twinkle'); let h = '';
