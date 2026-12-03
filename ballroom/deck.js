@@ -1382,17 +1382,7 @@ const DECK = [
 "n": 29,
 "slide": 42,
 "video": null,
-"pieces": [
-{
-"f": "crops/i29_p0.jpg",
-"b": [
-0.0191,
-0.0547,
-0.2213,
-0.3305
-]
-}
-],
+"pieces": [],
 "logos": [
 {
 "f": "logos/curiouswines.png",
@@ -1414,12 +1404,12 @@ const DECK = [
 }
 ],
 "main": {
-"f": "crops/i29_main.jpg",
+"f": "media/item29_4.jpg",
 "b": [
-0.2234,
-0.0207,
-0.3081,
-0.4083
+0.0167,
+0.0296,
+0.4347,
+0.4335
 ]
 },
 "bullets": [
@@ -1434,7 +1424,14 @@ const DECK = [
 0.7029
 ],
 "title": "DELUXE CHRISTMAS WINES",
-"board": "DELUXE CHRISTMAS WINES"
+"board": "DELUXE CHRISTMAS WINES",
+"photos": [
+"media/item29_4.jpg",
+"media/item29_1.jpg",
+"media/item29_2.jpg",
+"media/item29_3.jpg"
+],
+"secs": 19.4
 },
 {
 "n": 30,
