@@ -68,6 +68,7 @@ body{font-family:Calibri,Carlito,'Open Sans',Arial,sans-serif}
 
 /* Bullets */
 .bul{position:absolute;left:28px;top:684px;width:1346px;height:356px;overflow:hidden}
+.bul.wide{width:1820px}
 .bul ul{list-style:none;margin:0;padding:0}
 .bul li{position:relative;padding-left:66px;margin:0 0 1.15em;font-weight:700;font-size:var(--bf,34px);line-height:1.2;color:#111;text-transform:uppercase;text-wrap:wrap;letter-spacing:var(--ls,0);word-spacing:var(--ws,0)}
 .bul li:last-child{margin-bottom:0}
@@ -461,7 +462,7 @@ function bandHtml(d){
     : `<div class="band ${side}"><span class="no">ITEM ${pad(d.n)}</span><span class="tt">${esc(d.title)}</span><i class="run"></i></div>`;
 }
 function bulletsHtml(d){
-  return `<div class="bul"><ul>${d.bullets.map((b,i)=>`<li data-k="${d.n}:${i}" style="${TIGHT[d.n+':'+i]||''}">${esc(KEEP[d.n+':'+i] ? glue(b).replace(/ (\S+)$/,'\u00a0$1') : glue(b))}</li>`).join('')}</ul>${d.notes.map(n=>`<div class="note">*${esc(n)}</div>`).join('')}</div>`;
+  return `<div class="bul${(d.logos||[]).length?'':' wide'}"><ul>${d.bullets.map((b,i)=>`<li data-k="${d.n}:${i}" style="${TIGHT[d.n+':'+i]||''}">${esc(KEEP[d.n+':'+i] ? glue(b).replace(/ (\S+)$/,'\u00a0$1') : glue(b))}</li>`).join('')}</ul>${d.notes.map(n=>`<div class="note">*${esc(n)}</div>`).join('')}</div>`;
 }
 /* One title size and one bullet size for every slide.
    The bullet size is the largest at which: every slide fits with a blank line between bullets, and the bullets marked
