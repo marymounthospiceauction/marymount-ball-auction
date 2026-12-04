@@ -134,34 +134,39 @@
       border-left: 1px solid #2ecc71;
     }
 
-    /* GREY OUT FOR SOLD ITEMS */
+    /* SOLD ITEMS: row stays dark, text dims, a red SOLD tag sits in the
+       NEW BID column and the hammer price stays in the price column, so
+       the price line lines up with every other row */
     .item-row.is-sold {
-      background: rgba(60,60,60,0.92) !important;
-      border: 1px solid #888 !important;
+      background: rgba(20,20,20,0.92) !important;
+      border: 1px solid #5a1a1a !important;
       box-shadow: none;
+    }
+    .item-row.is-sold::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px; background: #c0392b;
     }
 
     .item-row.is-sold .item-label,
     .item-row.is-sold .item-label strong {
-      color: #aaa !important;
+      color: #8c8c8c !important;
     }
 
     .item-row.is-sold .item-amount {
-      color: #ddd !important;
-      border-left: 1px solid #888;
+      color: #bdbdbd !important;
     }
 
     .sold-tag {
       display: inline-block;
-      margin-left: 0.5em;
-      padding: 0.05em 0.5em;
-      border-radius: 3px;
-      background: #888;
+      padding: 0.12em 0.7em;
+      border-radius: 2px;
+      background: #c0392b;
       color: #fff;
-      font-size: 0.55em;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      vertical-align: middle;
+      font-size: clamp(9px, calc(var(--rowH) * 0.26), 15px);
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .item-label,
@@ -176,16 +181,20 @@
       font-size: clamp(14px, calc(var(--rowH) * 0.52), 32px);
     }
 
-    /* Label size is also tightened per page by fitLabels() so no text is cut off */
+    /* A label may wrap onto two lines. fitLabels() then shrinks the text,
+       evenly across the page, only if a label still needs a third line */
     .item-label {
-      display: block;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
       min-width: 0;
-      font-size: clamp(12px, calc(var(--rowH) * 0.4), 24px);
-      padding: 0.16em 0.6em;
+      font-size: clamp(12px, calc(var(--rowH) * 0.36), 28px);
+      line-height: 1.15;
+      padding: 0 0.6em;
       text-transform: uppercase;
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .item-label strong {
@@ -205,9 +214,11 @@
     }
 
     .item-amount {
-      padding: 0.16em 1.0em;
+      padding: 0.16em 0.6em;
       font-weight: 800;
-      min-width: clamp(9ch, 11vw, 20vw);
+      /* Wide enough for €10,000 so the price line sits in the same place
+         on every row, sold or not */
+      width: max(clamp(9ch, 11vw, 20vw), 5.2em);
       justify-content: center;
       text-align: center;
       color: var(--gold-soft);
@@ -775,7 +786,9 @@
       const rawLive   = (r[3] ?? '').toString().trim();
       const rawSold   = (r[4] ?? '').toString().trim();
 
-      const item = formatItemLabel(rawName);
+      // The sheet adds ***SOLD*** to the description. The SOLD tag shows
+      // that already, so the marker is taken out of the label.
+      const item = formatItemLabel(rawName.replace(/\s*\*+\s*SOLD\s*\*+\s*/ig, ' ').trim());
 
       // Exact match only. "NOT LIVE" and "NOT SOLD" both contain their
       // positive counterpart as a substring, so a /LIVE/ or /SOLD/ test would be wrong.
@@ -791,8 +804,9 @@
         rowClass = 'is-sold';
         const soldNum = Number(String(rawLatest).replace(/[^0-9.-]/g, ''));
         latestDisplay = (!isNaN(soldNum) && soldNum > 0)
-          ? '€' + euroFmt.format(soldNum) + '<span class="sold-tag">SOLD</span>'
-          : '<span class="sold-tag">SOLD</span>';
+          ? '€' + euroFmt.format(soldNum)
+          : '';
+        newBidDisplay = '<span class="sold-tag">SOLD</span>';
       } else if (isLive) {
         rowClass = 'is-live';
         latestDisplay = '*LIVE*';
@@ -874,12 +888,15 @@
         `Page ${pageIndex + 1} of ${total}`;
     }
 
-    // Shrinks label text, uniformly across the page, until no label is cut off.
+    // Shrinks label text, evenly across the page, until every label fits
+    // in two lines inside its row.
     function fitLabels() {
       const labels = [...document.querySelectorAll('.item-label')];
       if (!labels.length) return;
       labels.forEach(l => { l.style.fontSize = ''; });
-      const fits = () => labels.every(l => l.scrollWidth <= l.clientWidth + 1);
+      const fits = () => labels.every(l =>
+        l.scrollHeight <= l.clientHeight + 1 &&
+        l.offsetHeight <= l.parentElement.clientHeight);
       let size = parseFloat(getComputedStyle(labels[0]).fontSize);
       while (!fits() && size > 9) {
         size -= 0.5;
