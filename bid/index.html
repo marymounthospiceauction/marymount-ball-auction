@@ -821,6 +821,15 @@ Marymount Ball Committee`;
       return digitsOnly(bidAmountEl.value);
     }
 
+    // No lot comes near this. A mobile number typed into the bid box
+    // always has nine or more digits, so it is always above it.
+    const MAX_BID = 99999;
+    const BID_TOO_HIGH_MESSAGE = "That looks like a phone number, not a bid. Please enter your bid in euro, for example 500.";
+
+    function isBidTooHigh(bidClean) {
+      return Boolean(bidClean) && Number(bidClean) > MAX_BID;
+    }
+
     /**
      * Reduces whatever the guest typed, or their phone autofilled, to
      * bare digits.
@@ -1066,7 +1075,14 @@ Marymount Ball Committee`;
           bidAmountEl.select();
         }
         isValid = false;
-            } else {
+      } else if (isBidTooHigh(bidClean)) {
+        showError(bidErrorEl, BID_TOO_HIGH_MESSAGE);
+        if (isValid) {
+          bidAmountEl.focus();
+          bidAmountEl.select();
+        }
+        isValid = false;
+      } else {
         const currentLeading = Number(itemEl.dataset.currentLeadingBid || 0);
         const winnerCount = Number(itemEl.dataset.winnerCount || 1);
         if (currentLeading && bidClean <= currentLeading) {
@@ -1329,7 +1345,9 @@ Marymount Ball Committee`;
       const winnerCount = Number(itemEl.dataset.winnerCount || 1);
       const bidClean = getCleanBidAmount();
       
-      if (bidClean && currentLeading && bidClean <= currentLeading) {
+      if (isBidTooHigh(bidClean)) {
+        showError(bidErrorEl, BID_TOO_HIGH_MESSAGE);
+      } else if (bidClean && currentLeading && bidClean <= currentLeading) {
         showError(bidErrorEl, bidTooLowMessage(currentLeading, winnerCount));
       } else if (bidErrorEl.textContent !== "Decimal points not allowed.") {
         // Leave the decimal warning alone; formatBidInput just set it.
