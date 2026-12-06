@@ -6,9 +6,8 @@
   a slim header, and rows sized to fill the screen.
 
   Rows per page: add ?perPage=N to the end of the URL.
-    ?perPage=16   three pages for 47 or 48 items (default, 8 rows a side)
-    ?perPage=12   four pages, larger rows
-    ?perPage=20   three pages, smaller rows
+    ?perPage=24   two pages for 47 or 48 items (default, 12 rows a side)
+    ?perPage=16   three pages, larger rows
 
   Same data, CONTROL signals, SOLD overlay, LIVE and NEW BID behaviour as
   tv_leadingbids_carousel.html. Page timing is in the first lines of the script.
@@ -34,7 +33,7 @@
       --safe-bottom: 3.2vh;
       --safe-horiz: 2.2vw;
       --rowH: 80px;
-      --row-gap: 0.9vh;
+      --row-gap: 0.6vh;
     }
 
     @font-face { font-family: Carlito; src: url("/ballroom/fonts/Carlito-Regular.ttf"); }
@@ -69,13 +68,13 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      height: 7.5vh;
-      margin-bottom: 1vh;
+      height: 6.6vh;
+      margin-bottom: 0.8vh;
     }
 
     .header-title {
       font-family: 'Great Vibes', cursive;
-      font-size: 6.4vh;
+      font-size: 5.8vh;
       font-weight: 400;
       color: #000;
       text-shadow:
@@ -89,7 +88,7 @@
 
     .marymount-logo-top {
       justify-self: end;
-      max-height: 6.5vh;
+      max-height: 6vh;
       object-fit: contain;
       filter: drop-shadow(0 0 6px rgba(0,0,0,0.9));
     }
@@ -177,8 +176,8 @@
     .item-label {
       min-width: 0;
       max-height: 100%;
-      font-size: calc(var(--rowH) * 0.34);
-      line-height: 1.08;
+      font-size: calc(var(--rowH) * 0.46);
+      line-height: 1.02;
       padding: 0 0.55em;
       text-transform: uppercase;
       overflow: hidden;
@@ -202,7 +201,7 @@
       justify-content: center;
       width: 6.6em;
       padding: 0 0.4em;
-      font-size: calc(var(--rowH) * 0.5);
+      font-size: calc(var(--rowH) * 0.62);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       line-height: 1;
@@ -215,7 +214,7 @@
     .item-row.is-sold .item-amount { justify-content: flex-end; }
 
     /* NEW BID rows: figure drops below the tag so the two never overlap */
-    .item-row.has-new .item-amount { align-items: flex-end; padding-bottom: calc(var(--rowH) * 0.1); }
+    .item-row.has-new .item-amount { align-items: flex-end; padding-bottom: calc(var(--rowH) * 0.04); }
 
     /* PAGE INDICATOR, top left of the header */
     .page-indicator {
@@ -371,7 +370,7 @@
     }
     .new-tag {
       position: absolute;
-      top: 7%;
+      top: 4%;
       left: 50%;
       transform: translateX(-50%);
       padding: 0.12em 0.55em;
@@ -379,7 +378,7 @@
       border-radius: 3px;
       color: var(--gold);
       font-weight: 700;
-      font-size: calc(var(--rowH) * 0.15);
+      font-size: calc(var(--rowH) * 0.17);
       letter-spacing: 0.14em;
       line-height: 1.2;
       white-space: nowrap;
@@ -446,11 +445,11 @@
 
   <script>
     /* CAROUSEL SETTINGS
-       PAGE_SIZE: rows per page, set with ?perPage=N in the URL (default 16, three pages for 47 or 48 items).
+       PAGE_SIZE: rows per page, set with ?perPage=N in the URL (default 24, two pages for 47 or 48 items).
        PAGE_MS:   time each page stays on screen before the next one.
        FADE_MS:   fade time between pages.
        Items keep their sheet order. LIVE items stay in their normal position. */
-    const PAGE_SIZE = Math.max(1, parseInt(new URLSearchParams(location.search).get('perPage'), 10) || 16);
+    const PAGE_SIZE = Math.max(1, parseInt(new URLSearchParams(location.search).get('perPage'), 10) || 24);
     const PAGE_MS   = 15000;
     const FADE_MS   = 300;
 
@@ -802,7 +801,7 @@
       if (!labels.length) return;
       labels.forEach(l => { l.style.fontSize = ''; });
       const fits = () => labels.every(l => {
-        const lh = parseFloat(getComputedStyle(l).fontSize) * 1.08;
+        const lh = parseFloat(getComputedStyle(l).fontSize) * 1.02;
         return l.scrollHeight <= Math.ceil(lh * 2) + 2 && l.scrollWidth <= l.clientWidth + 1;
       });
       let size = parseFloat(getComputedStyle(labels[0]).fontSize);
